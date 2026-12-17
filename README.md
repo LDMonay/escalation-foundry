@@ -11,6 +11,12 @@ Paste this manifest URL into Foundry's _Game Systems → Install System_ dialog:
 https://github.com/LDMonay/escalation-foundry/releases/latest/download/system.json
 ```
 
+## Addons
+
+[Compendiums for content found in the Primer](https://github.com/LDMonay/escalation-content-basic)
+[Token Action HUD for ESCALATION](https://github.com/LDMonay/token-action-hud-escalation)
+[Item Piles for ESCALATION](https://github.com/LDMonay/item-piles-escalation)
+
 ## Features
 
 ### Units
