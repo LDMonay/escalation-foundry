@@ -3,6 +3,14 @@
 This is a system to be used with [Foundry Virtual Tabletop](http://foundryvtt.com) to provide support for the ESCALATION : Locked & Loaded system, by Bloodscriptum Publishing.
 The module handles units, weapons, gear, abilities and all sorts of actions !
 
+## Installation
+
+Paste this manifest URL into Foundry's _Game Systems → Install System_ dialog:
+
+```
+https://github.com/LDMonay/escalation-foundry/releases/latest/download/system.json
+```
+
 ## Features
 
 ### Units
