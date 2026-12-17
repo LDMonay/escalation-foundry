@@ -1,0 +1,91 @@
+.escalation.teams-config {
+    min-height: 300px;
+
+    .window-content {
+        padding: 0;
+    }
+
+    aside.sidebar {
+        flex: 0 0 220px;
+        height: 100%;
+        border-right: 1px solid var(--color-border-light-primary);
+        font-size: var(--font-size-12);
+        padding: 1rem;
+
+        nav.tabs {
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+
+            .tab {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 6px 0;
+                border-bottom: 1px solid var(--color-border-light-primary);
+                text-align: left;
+                cursor: pointer;
+
+                // Core v14 sets `nav.tabs [data-tab] > * { pointer-events: none }` so clicks land on the
+                // tab element; restore interactivity for our own buttons inside each team row.
+                // The drag handle deliberately keeps pointer-events: none so presses on it hit the
+                // draggable row itself and start a drag.
+                .team-select,
+                .controls,
+                .controls button {
+                    pointer-events: auto;
+                }
+
+                .drag-handle {
+                    flex: 0 0 auto;
+                    color: var(--color-text-subtle, #7a7971);
+                }
+
+                &.active {
+                    .team-select {
+                        color: var(--color-text-accent);
+                    }
+                }
+
+                .team-select {
+                    flex: 1;
+                    min-width: 0;
+                    border: 0;
+                    background: transparent;
+                    color: inherit;
+                    font: inherit;
+                    text-align: left;
+                    cursor: pointer;
+                    padding: 0;
+                }
+
+                .controls {
+                    flex: 0 0 3em;
+                    text-align: right;
+                    text-shadow: none;
+
+                    button {
+                        border: 0;
+                        background: transparent;
+                        color: inherit;
+                        cursor: pointer;
+                        padding: 0;
+                    }
+                }
+            }
+        }
+
+        > .controls {
+            flex: 0;
+        }
+    }
+
+    .content {
+        padding: 1rem;
+
+        footer {
+            flex: 0;
+        }
+    }
+}

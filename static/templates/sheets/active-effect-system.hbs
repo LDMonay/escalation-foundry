@@ -1,0 +1,33 @@
+<section class="tab {{#if tab.active}}active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <fieldset>
+        <legend>{{localize "ESC.EffectType"}}</legend>
+
+        <div class="form-group">
+            <label>{{localize "ESC.EffectType"}}</label>
+            <div class="form-fields">
+                {{! Document subtypes cannot be changed after creation in Foundry v14 }}
+                <select disabled>
+                    {{selectOptions effectTypes selected=document.type localize=true}}
+                </select>
+            </div>
+            <p class="hint">{{localize "ESC.EffectTypes.Hint"}} {{localize "ESC.EffectTypes.Immutable"}}</p>
+        </div>
+
+        {{#if isTokenEffect}}
+            <div class="form-group">
+                <label>{{localize "ESC.EffectLevel.Name"}}</label>
+                <div class="form-fields">
+                    <input type="number" name="system.level" value="{{system.level}}" min="0" step="1">
+                </div>
+                <p class="hint">{{localize "ESC.EffectLevel.Hint"}}</p>
+            </div>
+            <div class="form-group">
+                <label>{{localize "ESC.EffectPermanent.Name"}}</label>
+                <div class="form-fields">
+                    <input type="checkbox" name="system.permanent" {{checked system.permanent}}>
+                </div>
+                <p class="hint">{{localize "ESC.EffectPermanent.Hint"}}</p>
+            </div>
+        {{/if}}
+    </fieldset>
+</section>

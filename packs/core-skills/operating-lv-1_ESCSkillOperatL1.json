@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillOperatL1",
+    "name": "Operating Lv.1",
+    "type": "skill",
+    "img": "icons/svg/clockwork.svg",
+    "system": {
+        "description": "<p>You know how to handle most types of heavy machinery and fixed weapons. Whether you actually have a license to handle these things… Nobody is courageous enough to ask. This skill allows you to use things such as heavy artillery, cranes, mortars, tank canons, etc. Generally, devices that do not require computers to control.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 100,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Allows the use of devices and emplacements requiring Operating Lv.1"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 1300000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

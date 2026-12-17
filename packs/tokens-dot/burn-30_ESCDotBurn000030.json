@@ -1,0 +1,46 @@
+{
+    "_id": "ESCDotBurn000030",
+    "name": "Burn 30",
+    "img": "icons/svg/fire.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "damage",
+                "type": "custom",
+                "value": "-@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 30,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Deals damage equal to this effect's level at the end of the unit's turn.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 600000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

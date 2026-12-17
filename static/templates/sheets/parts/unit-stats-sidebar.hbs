@@ -1,0 +1,104 @@
+<div class="sidebar">
+    <div class="flexCenter">
+        <i class="fas fa-heart-pulse" title="Health" style="font-size: 24px; color: green;"></i>
+        &nbsp;&nbsp;<input data-tooltip="system.health.value" class="smallInput" style="font-size: 18px;" type="text" name="system.health.value" value="{{system.health.value}}" data-dtype="Number" />
+        &nbsp;/&nbsp;<input data-tooltip="system.health.max" class="smallInput" style="font-size: 18px;" type="text" name="system.health.max" value="{{system.health.max}}" data-dtype="Number" />
+    </div>
+    {{#if system.vigor.isUsed}}
+    <div class="flexCenter">
+        <i class="fas fa-shield-halved" title="Vigor" style="font-size: 24px; color: blue;"></i>
+        &nbsp;&nbsp;<input data-tooltip="system.vigor.value" class="smallInput" style="font-size: 18px;" type="text" name="system.vigor.value" value="{{system.vigor.value}}" data-dtype="Number" />
+        &nbsp;/&nbsp;<input data-tooltip="system.vigor.max" class="smallInput" style="font-size: 18px;" type="text" name="system.vigor.max" value="{{system.vigor.max}}" data-dtype="Number" />
+    </div>
+    {{/if}}
+    {{#if system.power.isUsed}}
+    <div class="flexCenter">
+        <i class="fas fa-bolt" title="Power" style="font-size: 24px; color: yellow;"></i>
+        &nbsp;&nbsp;&nbsp;<input data-tooltip="system.power.value" class="smallInput" style="font-size: 18px;" type="text" name="system.power.value" value="{{system.power.value}}" data-dtype="Number" />
+        &nbsp;/&nbsp;<input data-tooltip="system.power.max" class="smallInput" style="font-size: 18px;" type="text" name="system.power.max" value="{{system.power.max}}" data-dtype="Number" />
+    </div>
+    {{/if}}
+    {{#if system.heat.isUsed}}
+    <div class="flexCenter">
+        <i class="fas fa-fire" title="Heat" style="font-size: 24px; color: darkred;"></i>
+        &nbsp;&nbsp;&nbsp;<input data-tooltip="system.heat.value" class="smallInput" style="font-size: 18px;" type="text" name="system.heat.value" value="{{system.heat.value}}" data-dtype="Number" />
+        &nbsp;/&nbsp;<input data-tooltip="system.heat.max" class="smallInput" style="font-size: 18px;" type="text" name="system.heat.max" value="{{system.heat.max}}" data-dtype="Number" />
+    </div>
+    {{/if}}
+    <br />
+    <div>
+        Aim : <input data-tooltip="system.aim" class="smallInput" style="font-size: 18px;" type="text" name="system.aim" value="{{system.aim}}" data-dtype="Number" />
+        Melee : <input data-tooltip="system.melee" class="smallInput" style="font-size: 18px;" type="text" name="system.melee" value="{{system.melee}}" data-dtype="Number" />
+    </div>
+    <div>
+        Act. : <input data-tooltip="system.actions" class="smallInput" style="font-size: 18px;" type="text" name="system.actions" value="{{system.actions}}" data-dtype="Number" />
+        Speed : <input data-tooltip="system.speed" class="smallInput" style="font-size: 18px;" type="text" name="system.speed" value="{{system.speed}}" data-dtype="Number" />
+    </div>
+    <br />
+
+    {{! Form Item }}
+    <div class="form-item form-group">
+        <label>{{localize "TYPES.Item.form"}}</label>
+        <div class="item-list">
+            <div class="item flexrow" data-item-id="{{ifThen form form.id ''}}">
+                <div class="name flexrow">
+                    {{#if form}}
+                        <img class="icon" src="{{form.img}}" title="{{form.name}}" />
+                        <span>{{form.name}}</span>
+                    {{/if}}
+                </div>
+                <div class="item-controls">
+                    {{#if form}}
+                        <a class="item-edit" data-tooltip="ESC.Edit"><i class="fas fa-edit"></i></a>
+                        <a class="item-delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                    {{else}}
+                        <a class="item-create" data-type="form" data-tooltip="ESC.Create"><i class="fas fa-plus"></i></a>
+                        <a class="item-import" data-tooltip="ESC.OpenCompendium"><i class="fas fa-folder-plus"></i></a>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stance form-group">
+      <label>{{localize "ESC.Stance"}}</label>
+      <select name="system.stance">
+        {{selectOptions stances selected=stance blank=""}}
+      </select>
+    </div>
+        <table class="item-list">
+        {{#each effects as |section sid|}}
+        <tr data-effect-type="{{section.type}}">
+            <th>{{section.label}}</th>
+            <th></th>
+            <th class="item-controls effect-controls">
+                <a class="effect-control" data-action="create" title="Add Effect">
+                <i class="fas fa-plus"></i>
+                </a>
+            </th>
+        </tr>
+        {{#each section.effects as |effect|}}
+        <tr class="item" data-effect-id="{{effect.id}}">
+            <td class="effect-name flexCenter">
+            <img width="24" height="24" src="{{effect.img}}"/>
+            &nbsp{{effect.name}}
+            </td>
+            <td class="effect-duration">
+            {{effect.durationLabel}}
+            </td>
+            <td class="item-controls effect-controls">
+                <a class="effect-control" data-action="toggle" title="Toggle Effect">
+                <i class="fas {{#if effect.disabled}}fa-check{{else}}fa-times{{/if}}"></i>
+                </a>
+                <a class="effect-control" data-action="edit" title="Edit Effect">
+                <i class="fas fa-edit"></i>
+                </a>
+                <a class="effect-control" data-action="delete" title="Delete Effect">
+                <i class="fas fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {{/each}}
+        {{/each}}
+        </table>
+</div>

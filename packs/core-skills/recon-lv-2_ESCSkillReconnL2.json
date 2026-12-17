@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillReconnL2",
+    "name": "Recon Lv.2",
+    "type": "skill",
+    "img": "icons/svg/trap.svg",
+    "system": {
+        "description": "<p>While actively observing an area, you spot details others would have missed. You infer information from context clues and can give accurate estimates of numbers in only a short time. You have learned how to spot and dispose of traps, such as mines, tripwires and the like. Your skillset also extends to tracking people and vehicles, gathering information about their numbers and composition from the traces they leave behind.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 250,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Gains +2 Awareness against traps.\nLv.2 - Gains an additional +2 Awareness against traps. As an action, target Burst 1 within range 12. If any Cloaked or Stealth units are within the area, you reveal their exact location. They remain concealed."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 2300000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

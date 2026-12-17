@@ -1,0 +1,507 @@
+// ===========================================================================
+// Chat cards
+//
+// One shared card style for every message the system emits (item / weapon /
+// armour displays, action results, reloads, defense summaries). It mirrors the
+// unit sheet's visual language — dark rounded panels, a purple accent, uppercase
+// label chips — with a matching `.theme-light` recolouring built from the shared
+// palette in common.less.
+//
+// Interaction contracts kept for the hooks in escalation.mjs:
+//   * `.description > .description-content` — click-to-expand / setting-driven.
+//   * `button.apply[data-action]` (+ optional data-target-id / data-effect-id).
+// ===========================================================================
+
+@esc-card-accent: rgb(124, 112, 158);
+
+// Foundry v14 renders every chat message on a fixed light parchment background with dark
+// text (core `.chat-message` styling, no dark variant). The cards are therefore styled
+// light-first to sit legibly on parchment; the optional `darkChatCards` client setting adds
+// a `body.escalation-dark-chat` class that recolours both the card and its message dark.
+.escalation.chat-card {
+    --esc-card-surface: rgba(0, 0, 0, 0.06);
+    --esc-card-surface-strong: rgba(0, 0, 0, 0.1);
+    --esc-card-border: rgba(70, 55, 40, 0.3);
+    --esc-card-label-bg: fade(@esc-card-accent, 88%);
+    --esc-card-label-text: rgba(255, 255, 255, 0.95);
+    --esc-card-accent-line: fade(@esc-card-accent, 70%);
+    --esc-hit: #2e7d32;
+    --esc-miss: #b23c3c;
+    --esc-partial: #b8860b;
+    --esc-odd: #c76b1c;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    // -- Header ------------------------------------------------------------
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid var(--esc-card-accent-line);
+    }
+
+    .card-icon {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border: 1px solid var(--esc-card-border);
+        border-radius: 6px;
+        background: var(--esc-card-surface);
+    }
+
+    .card-titles {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .item-name {
+        margin: 0;
+        border: none;
+        // Follow the card/message text colour instead of Foundry's fixed dark heading colour,
+        // which is unreadable once the message is switched to the dark palette.
+        color: inherit;
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .card-subtitle {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.7;
+    }
+
+    // -- Description (collapsible) -----------------------------------------
+    .description {
+        padding: 0.35rem 0.55rem;
+        border: 1px solid var(--esc-card-border);
+        border-radius: 6px;
+        background: var(--esc-card-surface);
+        cursor: pointer;
+
+        .description-content {
+            transition: max-height 0.5s ease-in-out;
+            max-height: 1.5rem;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0));
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0));
+
+            > *:first-child {
+                margin-top: 0;
+            }
+            > *:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        .description-content.expanded {
+            max-height: 24rem;
+            overflow-y: auto;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+    }
+
+    // -- Stat chips (label + value) ----------------------------------------
+    .stat-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .stat-chip {
+        display: flex;
+        align-items: stretch;
+        // Long values (e.g. many armor types) wrap inside the chip instead of overflowing the card.
+        max-width: 100%;
+        overflow: hidden;
+        border: 1px solid var(--esc-card-border);
+        border-radius: 6px;
+        background: var(--esc-card-surface);
+
+        .chip-label {
+            display: flex;
+            align-items: center;
+            padding: 0.2rem 0.45rem;
+            background: var(--esc-card-label-bg);
+            color: var(--esc-card-label-text);
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .chip-value {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem;
+            min-width: 0;
+            padding: 0.2rem 0.5rem;
+            font-weight: 600;
+        }
+
+        // A save that cannot be failed reads as a state rather than a number.
+        .chip-value.invulnerable {
+            gap: 0.25rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--esc-hit);
+        }
+
+        // Concealment check outcome, coloured by severity.
+        .chip-value.concealment {
+            font-weight: 700;
+            letter-spacing: 0.03em;
+
+            &.concealment-pass {
+                color: var(--esc-hit);
+            }
+            &.concealment-partial {
+                color: var(--esc-partial);
+            }
+            &.concealment-odd {
+                color: var(--esc-odd);
+            }
+            &.concealment-fail {
+                color: var(--esc-miss);
+            }
+        }
+    }
+
+    // -- Titled panel (properties, benefits, targets, effects) -------------
+    .card-panel {
+        padding: 0.4rem 0.55rem;
+        border: 1px solid var(--esc-card-border);
+        border-radius: 6px;
+        background: var(--esc-card-surface);
+    }
+
+    // Benefits are authored one level per line in a plain-text field, so the card has to keep those breaks
+    // that HTML would otherwise collapse.
+    .card-panel.benefits .benefits-list {
+        white-space: pre-line;
+    }
+
+    // Extras are already one entry per list item, so only their own internal breaks need keeping.
+    .card-panel.extras .extras-list {
+        margin: 0;
+        padding-left: 1.1rem;
+        white-space: pre-line;
+    }
+
+    // Three saves should read as one row even in a narrow chat log, so their chips are tighter than the
+    // card's default and their labels are abbreviated (see `saveList` in ESCActor#displayDefenseCard).
+    .card-panel.saves .stat-chip {
+        .chip-label {
+            padding-inline: 0.35rem;
+        }
+
+        .chip-value {
+            padding-inline: 0.4rem;
+        }
+    }
+
+    .panel-title {
+        margin: 0 0 0.3rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.72;
+    }
+
+    // -- Dice roll boxes ---------------------------------------------------
+    .roll-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35rem;
+    }
+
+    .roll-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1rem;
+        padding: 0.35rem;
+        border: 1px solid var(--esc-card-border);
+        border-radius: 6px;
+        background: var(--esc-card-surface);
+
+        .roll-label {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            opacity: 0.72;
+        }
+
+        .dice-roll {
+            width: 100%;
+        }
+
+        .dice-total {
+            margin: 0;
+            padding: 0;
+            border: none;
+            background: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            cursor: help;
+        }
+
+        .dice-total.hit {
+            color: var(--esc-hit);
+        }
+        .dice-total.miss,
+        .dice-total.min-damage {
+            color: var(--esc-miss);
+        }
+    }
+
+    // -- Apply buttons -----------------------------------------------------
+    button.apply {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid fade(@esc-card-accent, 60%);
+        border-radius: 6px;
+        background: fade(@esc-card-accent, 88%);
+        color: #fff;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover {
+            background: @esc-card-accent;
+            box-shadow: 0 0 6px fade(@esc-card-accent, 55%);
+        }
+
+        // Full-width variant with an inline label, used for the roll-wide action row.
+        &.apply-block {
+            flex: 1 1 auto;
+            width: 100%;
+            height: auto;
+            gap: 0.45rem;
+            padding: 0.4rem 0.6rem;
+
+            .apply-label {
+                font-size: 0.72rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+            }
+        }
+
+        // The natural-1 jam offer reads as a warning rather than a normal apply action.
+        &.apply-jam {
+            border-color: fade(darkorange, 70%);
+            background: fade(darkorange, 85%);
+
+            &:hover {
+                background: darkorange;
+                box-shadow: 0 0 6px fade(darkorange, 55%);
+            }
+        }
+
+        // Once the jam offer has been taken, the button stays visible but inert.
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+            box-shadow: none;
+        }
+    }
+
+    // -- Roll-wide action row (apply damage to selected tokens) ------------
+    .card-actions {
+        display: flex;
+        align-items: stretch;
+    }
+
+    // -- Warning glyphs ----------------------------------------------------
+    .warning {
+        color: darkorange;
+        font-weight: bold;
+    }
+
+    // -- On-use effect list ------------------------------------------------
+    .effects {
+        .effect-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .effect {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0;
+
+            &:not(:first-child) {
+                border-top: 1px solid var(--esc-card-border);
+            }
+
+            .icon {
+                width: 28px;
+                height: 28px;
+                border: none;
+                border-radius: 6px;
+            }
+
+            .name {
+                flex: 1 1 auto;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // -- Target results ----------------------------------------------------
+    .targets {
+        .target {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0;
+
+            &:not(:first-of-type) {
+                border-top: 1px solid var(--esc-card-border);
+            }
+        }
+
+        .target-icon {
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--esc-card-border);
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .target-main {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+
+        .target-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .target-name {
+            font-weight: 600;
+        }
+
+        .target-range {
+            font-size: 0.72rem;
+            opacity: 0.75;
+        }
+
+        .target-rolls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .target-roll {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 3em;
+
+            .roll-cap {
+                font-size: 0.62rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                opacity: 0.7;
+            }
+
+            .dice-total {
+                margin: 0;
+                border: none;
+                background: none;
+                font-size: 1.15rem;
+                font-weight: 700;
+                cursor: help;
+
+                &.hit {
+                    color: var(--esc-hit);
+                }
+                &.miss,
+                &.min-damage {
+                    color: var(--esc-miss);
+                }
+            }
+        }
+
+        button.apply {
+            margin-left: auto;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Optional dark chat (client setting `darkChatCards` → body.escalation-dark-chat).
+//
+// Core forces `.chat-message` onto a light parchment background, so darkening the card
+// alone would leave a parchment frame around it. `:has()` scopes a dark background +
+// light text to only the messages that carry one of this system's cards, leaving every
+// other chat message (core, other modules) untouched. The card's own panels then switch
+// to the same dark palette the unit sheet uses.
+// ---------------------------------------------------------------------------
+body.escalation-dark-chat {
+    .chat-message:has(.escalation.chat-card) {
+        --chat-message-background: #211e29;
+        --chat-message-border-color: #3a3442;
+        // Whispered ("Self Only" etc.) messages paint their own light background from these vars;
+        // redefine them to a slightly darker variation of the normal card background so they stay dark.
+        --color-whisper-background: #511a1a;
+        --color-whisper-border: #3a3442;
+        color: rgba(255, 255, 255, 0.87);
+
+        .message-header,
+        .message-sender,
+        .message-timestamp,
+        .flavor-text,
+        .whisper-to {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        a.content-link,
+        a.inline-roll {
+            color: rgba(255, 255, 255, 0.92);
+        }
+    }
+
+    .escalation.chat-card {
+        --esc-card-surface: rgba(0, 0, 0, 0.25);
+        --esc-card-surface-strong: rgba(0, 0, 0, 0.35);
+        --esc-card-border: rgba(255, 255, 255, 0.08);
+        --esc-card-label-bg: fade(@esc-card-accent, 34%);
+        --esc-card-label-text: rgba(255, 255, 255, 0.92);
+        --esc-card-accent-line: fade(@esc-card-accent, 60%);
+        --esc-hit: #63c26a;
+        --esc-miss: #d76b6b;
+        --esc-partial: #e0b64a;
+        --esc-odd: #e08b4a;
+    }
+}

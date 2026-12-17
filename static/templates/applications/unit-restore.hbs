@@ -1,0 +1,28 @@
+{{! Content of the post-combat restore prompt. Each row toggles one part of the restore; the checkbox
+    names match the option keys of `ESCActor#restore`. }}
+<div class="escalation unit-restore-dialog">
+    <p class="hint">{{localize "ESC.Restore.Prompt"}}</p>
+
+    <div class="restore-options">
+        <label>
+            <input type="checkbox" name="uses" {{checked defaults.uses}} />
+            <span>{{localize "ESC.Restore.Uses"}}</span>
+        </label>
+        <label>
+            <input type="checkbox" name="health" {{checked defaults.health}} />
+            <span>{{localize "ESC.Restore.Health"}}</span>
+        </label>
+        <label>
+            <input type="checkbox" name="power" {{checked defaults.power}} />
+            <span>{{localize "ESC.Restore.Power"}}</span>
+        </label>
+        <label>
+            <input type="checkbox" name="temporaryEffects" {{checked defaults.temporaryEffects}} />
+            <span>{{localize "ESC.Restore.TemporaryEffects"}}</span>
+        </label>
+        <label>
+            <input type="checkbox" name="permanentEffects" {{checked defaults.permanentEffects}} />
+            <span>{{localize "ESC.Restore.PermanentEffects"}}</span>
+        </label>
+    </div>
+</div>

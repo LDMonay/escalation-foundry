@@ -1,0 +1,9 @@
+{{! The Properties column header, shared by the ranged and melee weapon blocks. The field under it is free
+    text the players use as they like; the gear opens the machine-readable key properties the system acts on
+    (see ESCItemSheet#_onKeyPropertiesConfig). }}
+<th colspan="3">
+    Properties
+    {{#if editable}}
+        <a class="key-properties-config" data-tooltip="ESC.KeyProperties.Tooltip"><i class="fas fa-gear"></i></a>
+    {{/if}}
+</th>

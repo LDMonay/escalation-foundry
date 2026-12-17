@@ -1,0 +1,46 @@
+{
+    "_id": "ESCTknPinned0000",
+    "name": "Pinned",
+    "img": "icons/svg/net.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.speed",
+                "type": "override",
+                "value": 0,
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 1,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Speed is set to 0. The unit cannot move.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 5200000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

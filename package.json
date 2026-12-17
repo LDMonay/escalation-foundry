@@ -1,0 +1,49 @@
+{
+    "name": "escalation",
+    "version": "0.0.1",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "vite",
+        "build": "vite build && node ./tools/build-packs.mjs && node ./tools/deploy-build.mjs",
+        "build:packs": "node ./tools/build-packs.mjs",
+        "lint": "eslint . --cache",
+        "lint:fix": "eslint . --cache --fix",
+        "format": "prettier --write --cache .",
+        "format:check": "prettier --check --cache .",
+        "prepare": "npx husky install"
+    },
+    "lint-staged": {
+        "*.mjs": "eslint --cache --fix",
+        "*.(json|less|yml|mjs)": "prettier --write"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/LDMonay/escalation-foundry.git"
+    },
+    "author": "",
+    "license": "CC0-1.0",
+    "bugs": {
+        "url": "https://github.com/LDMonay/escalation-foundry/issues"
+    },
+    "homepage": "https://github.com/LDMonay/escalation-foundry#readme",
+    "devDependencies": {
+        "@types/fs-extra": "^11.0.4",
+        "classic-level": "^3.0.0",
+        "eslint": "^9.27.0",
+        "eslint-config-prettier": "^10.1.5",
+        "fs-extra": "^11.3.0",
+        "husky": "^9.1.7",
+        "less": "^4.3.0",
+        "lint-staged": "^16.0.0",
+        "prettier": "^3.5.3",
+        "terser": "^5.39.2",
+        "vite": "^6.3.5",
+        "vite-plugin-static-copy": "^3.0.0"
+    },
+    "dependencies": {
+        "packages": "^0.0.8",
+        "qs": "^6.14.0"
+    }
+}

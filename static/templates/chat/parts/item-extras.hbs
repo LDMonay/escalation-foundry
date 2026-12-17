@@ -1,0 +1,12 @@
+{{! The extras bought on an ability. Only enabled ones are in play, so only those are listed; the point cost
+    is a build-time concern and is left off the card. Renders nothing for item types without extras. }}
+{{#if item.system.enabledExtras.length}}
+    <div class="card-panel extras">
+        <h4 class="panel-title">{{localize "ESC.Extras.Label"}}</h4>
+        <ul class="extras-list">
+            {{#each item.system.enabledExtras as |extra|}}
+                <li>{{extra.benefit}}</li>
+            {{/each}}
+        </ul>
+    </div>
+{{/if}}

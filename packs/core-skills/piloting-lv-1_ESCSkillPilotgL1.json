@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillPilotgL1",
+    "name": "Piloting Lv.1",
+    "type": "skill",
+    "img": "icons/svg/direction.svg",
+    "system": {
+        "description": "<p>You have both the skill and the instinct required to drive vehicles in extremely stressful situations. While most people may be able to drive a car or a truck, few can keep their cool under fire. Your abilities extend to all forms of vehicles, limited only by how complex they are to control. This skill may also be used to troubleshoot simple problems but more complex issues or damage require the Maintenance skill.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 200,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Allows piloting vehicles requiring Piloting Lv.1"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 1600000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

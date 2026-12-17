@@ -1,0 +1,61 @@
+<div class="header-stats">
+    <div class="resource-item stat-box">
+        <i class="fas fa-heart-pulse" title="Health"></i>
+        <span class="box-label">Health</span>
+        <input data-tooltip="system.health.value" class="smallInput" type="text" name="system.health.value" value="{{system.health.value}}" data-dtype="Number" />
+        <span>/</span>
+        <input data-tooltip="system.health.max" class="smallInput" type="text" name="system.health.max" value="{{system.health.max}}" data-dtype="Number" />
+    </div>
+    {{#if system.vigor.isUsed}}
+        <div class="resource-item stat-box">
+            <i class="fas fa-shield-halved" title="Vigor"></i>
+            <span class="box-label">Vigor</span>
+            <input data-tooltip="system.vigor.value" class="smallInput" type="text" name="system.vigor.value" value="{{system.vigor.value}}" data-dtype="Number" />
+            <span>/</span>
+            <input data-tooltip="system.vigor.max" class="smallInput" type="text" name="system.vigor.max" value="{{system.vigor.max}}" data-dtype="Number" />
+        </div>
+    {{/if}}
+    {{#if system.power.isUsed}}
+        <div class="resource-item stat-box">
+            <i class="fas fa-bolt" title="Power"></i>
+            <span class="box-label">Power</span>
+            <input data-tooltip="system.power.value" class="smallInput" type="text" name="system.power.value" value="{{system.power.value}}" data-dtype="Number" />
+            <span>/</span>
+            <input data-tooltip="system.power.max" class="smallInput" type="text" name="system.power.max" value="{{system.power.max}}" data-dtype="Number" />
+        </div>
+    {{/if}}
+    {{#if system.heat.isUsed}}
+        <div class="resource-item stat-box">
+            <i class="fas fa-fire" title="Heat"></i>
+            <span class="box-label">Heat</span>
+            <input data-tooltip="system.heat.value" class="smallInput" type="text" name="system.heat.value" value="{{system.heat.value}}" data-dtype="Number" />
+            <span>/</span>
+            <input data-tooltip="system.heat.max" class="smallInput" type="text" name="system.heat.max" value="{{system.heat.max}}" data-dtype="Number" />
+        </div>
+    {{/if}}
+    <div class="resource-item stat-box">
+        <i class="fas fa-circle-play" title="Actions"></i>
+        <span class="box-label">Actions</span>
+        <input data-tooltip="system.actions" class="smallInput" type="text" name="system.actions" value="{{system.actions}}" data-dtype="Number" />
+    </div>
+    <div class="resource-item stat-box">
+        <i class="fas fa-circle-half-stroke" title="Minor Actions"></i>
+        <span class="box-label">Minor Act.</span>
+        <input data-tooltip="system.minorActions" class="smallInput" type="text" name="system.minorActions" value="{{system.minorActions}}" data-dtype="Number" />
+    </div>
+    <div class="resource-item stat-box">
+        <i class="fas fa-crosshairs" title="Aim"></i>
+        <span class="box-label">Aim</span>
+        <input data-tooltip="system.aim" class="smallInput" type="text" name="system.aim" value="{{system.aim}}" data-dtype="Number" />
+    </div>
+    <div class="resource-item stat-box">
+        <i class="fas fa-hand-fist" title="Melee"></i>
+        <span class="box-label">Melee</span>
+        <input data-tooltip="system.melee" class="smallInput" type="text" name="system.melee" value="{{system.melee}}" data-dtype="Number" />
+    </div>
+    <div class="resource-item stat-box">
+        <i class="fas fa-person-running" title="Speed"></i>
+        <span class="box-label">Speed</span>
+        <input data-tooltip="system.speed" class="smallInput" type="text" name="system.speed" value="{{system.speed}}" data-dtype="Number" />
+    </div>
+</div>

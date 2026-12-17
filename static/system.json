@@ -1,0 +1,131 @@
+{
+    "id": "escalation",
+    "title": "ESCALATION : Locked & Loaded",
+    "version": "0.89",
+    "description": "FoundryVTT integration for the ESCALATION : Locked & Loaded ruleset.",
+    "authors": [
+        {
+            "name": "Mantis"
+        },
+        {
+            "name": "Ethaks",
+            "url": "https://github.com/Ethaks"
+        },
+        {
+            "name": "joaquinpereyra98",
+            "url": "https://github.com/joaquinpereyra98"
+        }
+    ],
+    "compatibility": {
+        "minimum": "14",
+        "verified": "14",
+        "maximum": "14"
+    },
+    "esmodules": ["escalation.mjs"],
+    "styles": ["escalation.css"],
+    "socket": true,
+    "documentTypes": {
+        "Actor": {
+            "unit": {}
+        },
+        "Item": {
+            "weapon": {},
+            "equipment": {},
+            "ability": {},
+            "skill": {},
+            "armor": {},
+            "bark": {},
+            "unitTemplate": {}
+        },
+        "ActiveEffect": {
+            "standard": {},
+            "token": {},
+            "stance": {}
+        }
+    },
+    "packs": [
+        {
+            "name": "core-skills",
+            "label": "Core Skills",
+            "path": "packs/core-skills",
+            "type": "Item",
+            "system": "escalation"
+        },
+        {
+            "name": "cheat-sheets",
+            "label": "Cheat Sheets",
+            "path": "packs/cheat-sheets",
+            "type": "JournalEntry",
+            "system": "escalation",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "tokens",
+            "label": "Tokens",
+            "path": "packs/tokens",
+            "type": "ActiveEffect",
+            "system": "escalation"
+        },
+        {
+            "name": "tokens-permanent",
+            "label": "Permanent",
+            "path": "packs/tokens-permanent",
+            "type": "ActiveEffect",
+            "system": "escalation"
+        },
+        {
+            "name": "tokens-dot",
+            "label": "DoT",
+            "path": "packs/tokens-dot",
+            "type": "ActiveEffect",
+            "system": "escalation"
+        },
+        {
+            "name": "stances",
+            "label": "Stances",
+            "path": "packs/stances",
+            "type": "ActiveEffect",
+            "system": "escalation"
+        },
+        {
+            "name": "environmental",
+            "label": "Environmental",
+            "path": "packs/environmental",
+            "type": "ActiveEffect",
+            "system": "escalation"
+        }
+    ],
+    "packFolders": [
+        {
+            "name": "Core Rules",
+            "sorting": "m",
+            "color": "#4a7a99",
+            "packs": ["core-skills", "cheat-sheets"]
+        },
+        {
+            "name": "Effects",
+            "sorting": "m",
+            "color": "#6f5499",
+            "packs": ["tokens", "tokens-permanent", "tokens-dot", "stances", "environmental"]
+        }
+    ],
+    "languages": [{ "lang": "en", "path": "lang/en.json" }],
+    "grid": {
+        "distance": 1,
+        "units": "sq.",
+        "diagonals": 4
+    },
+    "primaryTokenAttribute": "health",
+    "secondaryTokenAttribute": "power",
+    "url": "https://github.com/LDMonay/escalation-foundry",
+    "manifest": "https://github.com/LDMonay/escalation-foundry/releases/latest/download/system.json",
+    "download": "https://github.com/LDMonay/escalation-foundry/releases/download/v0.89/system.zip",
+    "flags": {
+        "hotReload": {
+            "extensions": ["hbs", "json", "js", "mjs"]
+        }
+    }
+}

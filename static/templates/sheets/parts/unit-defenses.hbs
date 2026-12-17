@@ -1,0 +1,41 @@
+<section class="items defenses flexcol">
+    <header class="item-list-header flexrow">
+        <div class="name">{{localize label}}</div>
+        <div class="armor">{{localize "ESC.Armor"}}</div>
+        <div class="benefits">{{localize "ESC.Benefits"}}</div>
+        <div class="item-controls flexrow">
+            <a class="item-create" data-type="{{type}}" data-tooltip="{{localize "ESC.Create"}}"><i class="fas fa-plus"></i></a>
+            <a class="item-import" data-tooltip="ESC.OpenCompendium"><i class="fas fa-folder-plus"></i></a>
+        </div>
+    </header>
+
+    <ol class="item-list">
+        {{#each items as |item id|}}
+            <li class="item flexrow draggable" data-item-id="{{item.id}}">
+                {{!-- Clicking the name toggles the item's Handling state --}}
+                <div class="name flexrow item-handling-toggle" data-tooltip="ESC.ToggleHandling">
+                    <img class="icon" src="{{item.img}}" title="{{item.name}}"/>
+                    <span>{{#if item.system.handling}}<i class="fas fa-hand handling-icon"></i> {{/if}}{{item.name}}</span>
+                </div>
+
+                {{!-- Bonuses from a Require Handling armor that is not being handled are struck through: they are
+                      still the item's stats, they just aren't counted in the unit's armor totals. --}}
+                <div
+                    class="armor{{#unless item.document.benefitsActive}} benefits-inactive{{/unless}}"
+                    {{#unless item.document.benefitsActive}}data-tooltip="ESC.RequireHandlingInactive"{{/unless}}
+                >{{#if item.armorBonusString}}{{item.armorBonusString}}{{/if}}</div>
+
+                <div class="benefits{{#unless item.document.benefitsActive}} benefits-inactive{{/unless}}">
+                    {{#if item.system.benefitsDescription}}
+                        <span class="descMaxLength">{{item.system.benefitsDescription}}</span>
+                    {{/if}}
+                </div>
+
+                <div class="item-controls">
+                    <a class="item-edit" data-tooltip="ESC.Edit"><i class="fas fa-edit"></i></a>
+                    <a class="item-delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+        {{/each}}
+    </ol>
+</section>

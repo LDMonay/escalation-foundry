@@ -1,0 +1,36 @@
+{{! Costs and tags bar closing an item sheet's details tab. Tags take whatever room the fixed-width cost
+    fields leave, and the point cost is dropped entirely while Ignore Cost is on since the value is then
+    meaningless. Pass `powerCost=true` to include the power cost — only the weapon sheet keeps it here;
+    the other types show it alongside their uses in the details table. Pass `handlingToggle=true` to include
+    Require Handling — armor and gear only, since they are the types whose benefits are passive enough to be
+    worth gating on being handled.}}
+<footer class="item-footer">
+    <label class="footer-field field-grow">
+        <span class="field-label">{{localize "ESC.Tags"}}</span>
+        <input type="text" name="system.tags" value="{{system.tags}}" />
+    </label>
+    {{#if powerCost}}
+        <label class="footer-field field-cost">
+            <span class="field-label">{{localize "ESC.PowerCost"}}</span>
+            <input type="text" name="system.powerCost" value="{{system.powerCost}}" data-dtype="Number" />
+        </label>
+    {{/if}}
+    {{#unless system.ignoreCost}}
+        <label class="footer-field field-cost">
+            <span class="field-label">{{localize "ESC.PointCost"}}</span>
+            <input type="text" name="system.pointCost" value="{{system.pointCost}}" data-dtype="Number" />
+        </label>
+    {{/unless}}
+    {{#if handlingToggle}}
+        <label class="footer-toggle{{#if system.requireHandling}} active{{/if}}" data-tooltip="ESC.RequireHandlingHint">
+            <input type="checkbox" name="system.requireHandling" {{checked system.requireHandling}} />
+            <i class="fas fa-hand"></i>
+            <span>{{localize "ESC.RequireHandling"}}</span>
+        </label>
+    {{/if}}
+    <label class="footer-toggle{{#if system.ignoreCost}} active{{/if}}">
+        <input type="checkbox" name="system.ignoreCost" {{checked system.ignoreCost}} />
+        <i class="fas fa-ban"></i>
+        <span>{{localize "ESC.IgnoreCost"}}</span>
+    </label>
+</footer>

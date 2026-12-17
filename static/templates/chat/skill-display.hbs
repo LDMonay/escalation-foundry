@@ -1,0 +1,29 @@
+{{! Chat card for a skill. The benefits list is the point of the card, so it sits above the description
+    and its newlines are preserved — the field is plain text authored one level per line. }}
+<div class="escalation chat-card skill-display">
+    <header class="card-header">
+        <img class="card-icon" src="{{item.img}}" alt="{{item.name}}"/>
+        <div class="card-titles">
+            <h3 class="item-name">{{item.name}}</h3>
+        </div>
+    </header>
+
+    {{#if item.system.benefitsDescription}}
+        <div class="card-panel benefits">
+            <h4 class="panel-title">{{localize "ESC.Benefits"}}</h4>
+            <div class="benefits-list">{{item.system.benefitsDescription}}</div>
+        </div>
+    {{/if}}
+
+    {{! Applied Effects. A skill is passive — there is no "use" action on the sheet — so the card is where
+        its effects get pushed onto the selected token(s). }}
+    {{#if effects}}
+        {{~> "esc.on-use-effects"}}
+    {{/if}}
+
+    {{#if description}}
+        <div class="description">
+            <div class="description-content">{{{description}}}</div>
+        </div>
+    {{/if}}
+</div>

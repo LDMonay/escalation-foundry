@@ -1,0 +1,62 @@
+<div class="escalation chat-card item-use">
+    <header class="card-header">
+        <img class="card-icon" src="{{item.img}}" alt="{{item.name}}"/>
+        <div class="card-titles">
+            <h3 class="item-name">{{item.name}}</h3>
+        </div>
+    </header>
+
+    {{#if description}}
+        <div class="description">
+            <div class="description-content">{{{description}}}</div>
+        </div>
+    {{/if}}
+
+    {{~> "esc.item-extras"}}
+
+    {{! An item with a bare pool of uses (no max) still reports what it has left, so the chip and its
+        surrounding grid also appear when only the value — or a spent item's warning — is present.}}
+    {{#if (or item.system.actionsToUse item.system.capacity.max item.system.capacity.value noCapacity power item.system.jammed)}}
+        <div class="stat-grid">
+            {{#if item.system.actionsToUse}}
+                <div class="stat-chip">
+                    <span class="chip-label">{{localize "ESC.Actions"}}</span>
+                    <span class="chip-value">{{item.system.actionsToUse}}</span>
+                </div>
+            {{/if}}
+            {{#if (or item.system.capacity.max item.system.capacity.value noCapacity)}}
+                <div class="stat-chip">
+                    <span class="chip-label">{{localize "ESC.Uses"}}</span>
+                    <span class="chip-value">
+                        {{item.system.capacity.value}}{{#if item.system.capacity.max}} / {{item.system.capacity.max}}{{/if}}
+                        {{#if noCapacity}}
+                            <i class="fas fa-exclamation-triangle warning" data-tooltip="{{localize "ESC.NoUses"}}"></i>
+                        {{/if}}
+                    </span>
+                </div>
+            {{/if}}
+            {{#if power}}
+                <div class="stat-chip">
+                    <span class="chip-label">{{localize "ESC.Power"}}</span>
+                    <span class="chip-value">
+                        {{power.value}} / {{power.max}}
+                        {{#if power.warning}}
+                            <i class="fas fa-exclamation-triangle warning" data-tooltip="{{localize "ESC.NoPower"}}"></i>
+                        {{/if}}
+                    </span>
+                </div>
+            {{/if}}
+            {{#if item.system.jammed}}
+                <div class="stat-chip">
+                    <span class="chip-label">{{localize "ESC.Jammed"}}</span>
+                    <span class="chip-value"><i class="fas fa-triangle-exclamation warning" data-tooltip="{{localize "ESC.Jammed"}}"></i></span>
+                </div>
+            {{/if}}
+        </div>
+    {{/if}}
+
+    {{! On Use Effects}}
+    {{#if effects}}
+        {{~> "esc.on-use-effects"}}
+    {{/if}}
+</div>

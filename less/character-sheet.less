@@ -1,0 +1,1122 @@
+.character-sheet {
+    .vCenter {
+        vertical-align: middle;
+    }
+    .center {
+        text-align: center;
+    }
+    .right {
+        text-align: right;
+    }
+    .left {
+        text-align: left;
+    }
+    .floatRight {
+        float: right;
+    }
+    .floatLeft {
+        float: left;
+    }
+    .fitToContent {
+        display: inline-block;
+    }
+    .flexCenter {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .smallInput {
+        display: inline-block;
+        text-align: center;
+        width: 50px;
+    }
+    .mediumInput {
+        display: inline-block;
+        width: 100px;
+    }
+    .section {
+        overflow: auto;
+    }
+    .editor {
+        min-height: 250px;
+    }
+    .descMaxLength {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+    textarea {
+        min-height: 80px;
+    }
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+// Fixed width of the left part of the unit sheet top header. Tune this value.
+@unit-header-left-width: 210px;
+
+.escalation.character-sheet {
+    // Foundry inserts the part template inside `.window-content`, so the scroll
+    // chain must be established there rather than on the application root.
+    .window-content {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .actor-sheet {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: 0.5rem;
+    }
+
+    .unit-header {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .identity-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .portrait {
+        width: 88px;
+        height: 88px;
+        flex: 0 0 88px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .charname {
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .charname input {
+        height: 2.4em;
+        font-size: 1.6rem;
+    }
+
+    // Limited sheet: the name is read-only text rather than an input.
+    .charname.limited-name {
+        font-size: 1.6rem;
+        border: none;
+        overflow-wrap: anywhere;
+    }
+
+    // Points + stance sit beside the (reduced) name box, stacked vertically.
+    .identity-points {
+        flex: 0 0 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .identity-points .stat-box {
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    // Point totals can run to four or five digits, so these two inputs are a
+    // little wider than the default .smallInput, but they must not grow to fill
+    // the box or the row wraps.
+    .identity-points .stat-box .smallInput {
+        flex: 0 0 auto;
+        width: 60px;
+        min-width: 0;
+        padding-inline: 0.2rem;
+    }
+
+    // Restore button stacked above the Stats/Notes toggle at the end of the identity row.
+    .identity-actions {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.3rem;
+    }
+
+    .unit-restore {
+        width: auto;
+        margin: 0;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.42);
+        color: inherit;
+        font-size: var(--font-size-12, 0.75rem);
+        font-weight: 600;
+        line-height: 1.35;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(124, 112, 158, 0.85);
+            color: rgba(255, 255, 255, 0.95);
+            box-shadow: none;
+        }
+    }
+
+    // Stacked segmented control switching the body between Stats and Notes, sitting at the end of the
+    // identity row. Same pill language as the sheet's other toggles: an inset track, the active segment
+    // filled with the accent, the inactive one dimmed.
+    .sheet-tab-toggle {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.42);
+
+        .tab-option {
+            width: auto;
+            margin: 0;
+            padding: 0.2rem 0.6rem;
+            border: none;
+            border-radius: 4px;
+            background: none;
+            color: inherit;
+            font-size: var(--font-size-12, 0.75rem);
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .tab-option:not(.active) {
+            opacity: 0.6;
+
+            &:hover {
+                opacity: 0.9;
+                box-shadow: none;
+            }
+        }
+
+        .tab-option.active {
+            background: rgba(124, 112, 158, 0.85);
+            color: rgba(255, 255, 255, 0.95);
+        }
+    }
+
+    // Only the selected panel is laid out; both live in the page so switching never re-renders.
+    .tab-panel {
+        display: none;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .tab-panel.active {
+        display: flex;
+    }
+
+    .form-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    // A single responsive grid holds every header stat. The column count adapts
+    // to the available width; each box keeps its contents on one line.
+    .header-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 0.4rem;
+        align-items: stretch;
+    }
+
+    .header-stats .stat-box {
+        flex-wrap: nowrap;
+    }
+
+    .header-stats .box-label {
+        white-space: nowrap;
+    }
+
+    .header-stats .smallInput {
+        flex: 0 0 auto;
+    }
+
+    // Defense stats reuse the compact boxed style from the header.
+    .defense-stats {
+        gap: 0.4rem;
+    }
+
+    .defense-row {
+        display: grid;
+        grid-template-columns: auto repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        align-items: stretch;
+    }
+
+    .defense-row .displayDefenses {
+        align-self: stretch;
+        height: 100%;
+        white-space: nowrap;
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .defense-box {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .defense-box .box-label {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        border-radius: 6px 0 0 6px;
+        padding: 0.3rem 0.7rem;
+        white-space: nowrap;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    // Background icon flair sitting behind the label text.
+    .defense-box .label-flair {
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2.4rem;
+        line-height: 1;
+        opacity: 0.22;
+        pointer-events: none;
+    }
+
+    .defense-values {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    .defense-box .smallInput {
+        flex: 0 0 auto;
+    }
+
+    // Each input keeps a small caption so the breakdown stays readable.
+    .defense-field {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.12rem;
+    }
+
+    .defense-field .field-cap {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.65;
+        white-space: nowrap;
+    }
+
+    .defense-box .op {
+        align-self: flex-end;
+        padding-bottom: 0.3rem;
+        opacity: 0.7;
+    }
+
+    .saves-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.4rem;
+    }
+
+    .saves-grid .stat-box {
+        flex-wrap: nowrap;
+    }
+
+    .saves-grid .box-label {
+        white-space: nowrap;
+    }
+
+    // While invulnerable a save has no target number, so the marker takes the input's place (the shield
+    // toggle itself is styled in common.less, shared with the unit template sheet).
+    .save-box {
+        justify-content: space-between;
+    }
+
+    .save-box .invulnerable-marker {
+        flex: 0 0 auto;
+        padding: 0 0.35rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: rgba(190, 180, 225, 0.95);
+    }
+
+    .points-stance-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        align-items: stretch;
+    }
+
+    .resource-item.stance-box {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    .stance-box select {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .compact-meta,
+    .sheet-content {
+        min-width: 0;
+    }
+
+    // Boxed values give clear visual separation between fields.
+    .stat-box {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        padding: 0.3rem 0.5rem;
+        gap: 0.3rem;
+        justify-content: center;
+    }
+
+    .stat-box-centered {
+        justify-content: center;
+    }
+
+    .box-label {
+        background: rgba(124, 112, 158, 0.28);
+        color: rgba(255, 255, 255, 0.88);
+        padding: 0.22rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-right: 0.15rem;
+    }
+
+    .compact-form-item {
+        margin: 0;
+        min-height: 0;
+    }
+
+    .compact-form-item label {
+        font-size: 0.85rem;
+        opacity: 0.85;
+    }
+
+    .compact-form-item .item-list {
+        width: 100%;
+    }
+
+    .resource-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .resource-item i {
+        width: 1.1em;
+        text-align: center;
+    }
+
+    .smallInput {
+        width: 44px;
+    }
+
+    .points-item {
+        justify-content: flex-start;
+    }
+
+    .sheet-content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 0.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .form-block {
+        padding: 0.4rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .form-block .form-group,
+    .form-block .stance {
+        width: 100%;
+    }
+
+    .form-block .item-list {
+        width: 100%;
+    }
+
+    .base-cost-row {
+        margin-top: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        padding: 0.4rem 0.5rem;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+    }
+
+    .base-cost-row .toggle-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 0.9rem;
+        margin-left: auto;
+    }
+
+    .base-cost-row label {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .base-cost-row .bottom-form {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0;
+        min-height: 0;
+        width: auto;
+    }
+
+    .base-cost-row .bottom-form > label {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .base-cost-row .bottom-form .item-list {
+        width: auto;
+    }
+
+    // ---- Notes tab -------------------------------------------------------
+    // Short fields on one wrapping row with the Secret pill pinned to its end, then the two rich-text
+    // blocks, then the bark slot pushed to the bottom of the panel.
+    .notes-toolbar {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .notes-fields {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        gap: 0.4rem;
+    }
+
+    .notes-field {
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.25);
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            padding: 0.2rem 0.5rem;
+            background: rgba(124, 112, 158, 0.28);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        input {
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            padding: 0.2rem 0.45rem;
+            border: none;
+            background: transparent;
+        }
+    }
+
+    // Secret is a state, not a value: the checkbox is hidden and the label is the control.
+    .notes-secret-toggle {
+        position: relative;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin: 0;
+        padding: 0.25rem 0.6rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.25);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+
+        input {
+            position: absolute;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &:has(input:disabled) {
+            cursor: default;
+        }
+    }
+
+    .notes-secret-toggle:not(.active) {
+        opacity: 0.6;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+
+    .notes-secret-toggle.active {
+        background: rgba(124, 112, 158, 0.85);
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .notes-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        .section-label-row {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        // Small inline edit affordance beside the Notes label, for viewers who cannot submit the sheet.
+        .notes-edit {
+            flex: 0 0 auto;
+            width: 1.4rem;
+            height: 1.4rem;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+            font-size: 0.7rem;
+            border-radius: 4px;
+
+            i {
+                margin: 0;
+            }
+        }
+
+        // Lock beside the Notes label: an icon-only cousin of the Secret pill, the checkbox hidden behind it.
+        .notes-lock-toggle {
+            position: relative;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.4rem;
+            height: 1.4rem;
+            margin: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.25);
+            font-size: 0.7rem;
+            cursor: pointer;
+            opacity: 0.6;
+
+            input {
+                position: absolute;
+                width: 0;
+                height: 0;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            &:hover {
+                opacity: 0.9;
+            }
+
+            &.active {
+                opacity: 1;
+                background: rgba(124, 112, 158, 0.85);
+                color: rgba(255, 255, 255, 0.95);
+            }
+
+            &:has(input:disabled) {
+                cursor: default;
+            }
+        }
+
+        // The editor grows with its content but keeps a workable minimum, matching the item sheets.
+        .editor-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 140px;
+            height: fit-content;
+            padding: 0.35rem 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.25);
+
+            > .editor {
+                flex: 1 1 auto;
+                min-height: unset;
+            }
+        }
+    }
+
+    // Bark slot closes the tab, boxed like the stats tab's base-cost row.
+    .barks-row {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        padding: 0.4rem 0.5rem;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+
+        .bottom-form {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: 0;
+            min-height: 0;
+            width: auto;
+        }
+
+        .bottom-form > label {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+
+        .bottom-form .item-list {
+            width: auto;
+        }
+    }
+
+    // Compact strip of Token active effects, shown above the weapons list. Each effect is a padded,
+    // tinted icon tile that reveals its details and an edit/delete affordance on hover.
+    .token-effects {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.15rem 0;
+    }
+
+    .token-effect {
+        --effect-tint: rgba(255, 255, 255, 0.14);
+        position: relative;
+        // Always square: opt out of the core `.flexrow > *` stretch so the tile keeps its icon's aspect.
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 4px;
+        border-radius: 6px;
+        background: var(--effect-tint);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+    }
+
+    .token-effect.effect-disabled {
+        opacity: 0.5;
+    }
+
+    // Temporary token effects (those that tick down) read as circular; permanent stacks stay square.
+    .token-effect-temporary,
+    .token-effect-temporary .token-effect-action {
+        border-radius: 50%;
+    }
+
+    // Stance effects read as pentagons. The tile itself stays a rectangle (so its hover popup, a child, is
+    // not clipped); the pentagon is drawn by a clipped `::before` background, and the hover action overlay is
+    // clipped to match. The icon sits above the background layer.
+    .token-effect-stance {
+        --pentagon: @esc-effect-pentagon;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .token-effect-stance::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: var(--effect-tint);
+        clip-path: var(--pentagon);
+        filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.6));
+    }
+
+    .token-effect-stance .token-effect-icon {
+        position: relative;
+        z-index: 1;
+    }
+
+    .token-effect-stance .token-effect-action {
+        z-index: 2;
+        border-radius: 0;
+        clip-path: var(--pentagon);
+    }
+
+    .token-effect-icon {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: none;
+        background: none;
+    }
+
+    // Action overlay (edit pen / delete X) covering the icon on hover.
+    .token-effect-action {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 1.15rem;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    .token-effect:hover .token-effect-action.edit {
+        display: flex;
+    }
+
+    // While Shift is held the delete (X) affordance replaces the edit (pen) one.
+    .token-effect:hover.shift .token-effect-action.edit {
+        display: none;
+    }
+
+    .token-effect:hover.shift .token-effect-action.delete {
+        display: flex;
+        background: rgba(150, 24, 24, 0.72);
+    }
+
+    // While Ctrl is held the chat (eye) affordance replaces the others. Ctrl wins over Shift, matching the
+    // click handler, so it also suppresses the delete overlay when both keys are down.
+    .token-effect:hover.ctrl .token-effect-action.edit,
+    .token-effect:hover.ctrl .token-effect-action.delete {
+        display: none;
+    }
+
+    .token-effect:hover.ctrl .token-effect-action.chat {
+        display: flex;
+        background: rgba(133, 100, 4, 0.78);
+    }
+
+    // Floating details shown above the tile on hover: name plus amount and level.
+    .token-effect-info {
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0.3rem 0.5rem;
+        border-radius: 4px;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .token-effect:hover .token-effect-info {
+        display: flex;
+    }
+
+    // The first tile sits against the sheet's left edge, so a centered popup would be clipped. Anchor its
+    // popup to the tile's left edge instead, letting it extend rightward where there is room.
+    .token-effect:first-child .token-effect-info {
+        left: 0;
+        transform: none;
+    }
+
+    .token-effect-info .token-effect-name {
+        font-weight: 600;
+    }
+
+    .token-effect-info .token-effect-meta {
+        display: flex;
+        gap: 0.6rem;
+        font-size: var(--font-size-12);
+        opacity: 0.85;
+    }
+
+    // The create button, unlike the effect tiles, is free to stretch to fill the remaining row width.
+    .token-effect-create {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .token-effect-create:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    // The modifier-driven label ("Standard" / "Stance"); empty for a plain Token create.
+    .token-effect-create-label:not(:empty) {
+        margin-left: 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+        .top-grid,
+        .compact-selects {
+            grid-template-columns: 1fr;
+        }
+
+        .identity-row {
+            align-items: flex-start;
+        }
+
+        .portrait {
+            width: 72px;
+            height: 72px;
+            flex-basis: 72px;
+        }
+    }
+
+    .form-item {
+        width: 100%;
+        min-height: 36px;
+        label {
+            flex: 0 0 4em;
+        }
+    }
+
+    .stance {
+        align-self: normal;
+    }
+
+    // Opaque zebra striping for the item lists (weapons, defenses, items,
+    // abilities, skills). The form's div.item-list is excluded by targeting <ol>.
+    ol.item-list .item {
+        &:nth-child(odd) {
+            background-color: #2b2733;
+        }
+
+        &:nth-child(even) {
+            background-color: #211e29;
+        }
+    }
+
+    // Solid header row with a small indent before the list name.
+    .item-list-header {
+        background: #34303d;
+        border-color: transparent;
+    }
+
+    .item-list-header .name,
+    ol.item-list .item .name {
+        padding-left: 8px;
+    }
+
+    .items {
+        .item-list-header,
+        .item {
+            .use {
+                flex: 0 0 24px;
+            }
+
+            .actions,
+            .attack-bonus,
+            .armor-multiplier,
+            .armor-penetration {
+                flex: 0.1 0 2.5em;
+            }
+
+            .uses {
+                justify-content: center;
+                align-items: center;
+                gap: 4px;
+                .reload:hover {
+                    filter: drop-shadow(0 0 4px var(--color-shadow-primary));
+                }
+            }
+
+            .damage {
+                flex: 1.1 0 4em;
+            }
+
+            .ammo {
+                justify-content: center;
+                flex: 0.8 0 4em;
+                .reload {
+                    flex: 0 0 2em;
+                    &:hover {
+                        filter: drop-shadow(0 0 4px var(--color-shadow-primary));
+                    }
+                }
+                input {
+                    flex: 0.6 1 1em;
+                    max-width: 3em;
+                }
+                .capacity-max {
+                    flex: 0.2 1 max-content;
+                    align-self: center;
+                }
+            }
+
+            .armor {
+                flex: 2 0 4em;
+            }
+
+            .benefits {
+                flex: 0.8 0 2em;
+            }
+        }
+
+        // Skills carry only a benefits column, so without this the name soaks up the slack the other lists
+        // spend on their stat columns — pushing the chat button well right of where every other list puts
+        // it, and squeezing the benefits text that is the row's actual content.
+        &.skills .benefits {
+            flex: 2.4 0 4em;
+        }
+    }
+}
+
+// Light application theme: recolour the dark panels, insets, labels and item
+// list zebra striping so the sheet reads well against Foundry's light chrome.
+.escalation.character-sheet.theme-light,
+.theme-light .escalation.character-sheet {
+    .unit-header {
+        border-bottom-color: @esc-light-border-strong;
+    }
+
+    .stat-box {
+        background: @esc-light-inset;
+        border-color: @esc-light-border;
+    }
+
+    .box-label {
+        background: @esc-light-label-bg;
+        color: @esc-light-label-text;
+    }
+
+    .form-block {
+        border-top-color: @esc-light-border;
+        border-bottom-color: @esc-light-border;
+    }
+
+    .base-cost-row,
+    .barks-row {
+        background: @esc-light-inset;
+        border-color: @esc-light-border;
+    }
+
+    // Active segments keep their accent fill; only the tracks and field shells need relighting.
+    .sheet-tab-toggle,
+    .unit-restore,
+    .notes-field,
+    .notes-block .editor-wrapper,
+    .notes-secret-toggle:not(.active),
+    .notes-lock-toggle:not(.active) {
+        background: @esc-light-input-bg;
+        border-color: @esc-light-border;
+    }
+
+    // Restated so the accent hover still wins over the relit shell above.
+    .unit-restore:hover {
+        background: rgba(124, 112, 158, 0.85);
+    }
+
+    .notes-field .field-label {
+        background: @esc-light-label-bg;
+        color: @esc-light-label-text;
+    }
+
+    ol.item-list .item {
+        &:nth-child(odd) {
+            background-color: @esc-light-surface-2;
+        }
+
+        &:nth-child(even) {
+            background-color: @esc-light-surface-1;
+        }
+    }
+
+    .item-list-header {
+        background: @esc-light-surface-3;
+    }
+
+    .token-effect {
+        --effect-tint: @esc-light-inset;
+        box-shadow: 0 0 0 1px @esc-light-border;
+    }
+
+    .token-effect-create {
+        border-color: @esc-light-border-strong;
+        color: @esc-light-label-text;
+    }
+
+    .token-effect-create:hover {
+        border-color: @esc-light-label-text;
+        color: @esc-light-label-text;
+    }
+}

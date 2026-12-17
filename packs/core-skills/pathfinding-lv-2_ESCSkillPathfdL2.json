@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillPathfdL2",
+    "name": "Pathfinding Lv.2",
+    "type": "skill",
+    "img": "icons/svg/stone-path.svg",
+    "system": {
+        "description": "<p>Thanks to a mix of physical fitness and expertise, your ability to traverse terrain safely and swiftly is vastly superior to that of your peers. This skill covers climbing, swimming, hanging, parachuting, etc. In addition, you are also good at finding out where you are and at analysing geography to find routes to your destination. In many cases, this skill may also allow you to compensate for others' lack thereof, by throwing a rope down after a climb, helping with charting the way on a map, doing tandem parachuting, etc.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 300,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Ignore Slowing difficult terrain.\nLv.2 - Ignore Unstable difficult terrain. Can ignore one Obstacle extra movement cost per move action."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 200000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

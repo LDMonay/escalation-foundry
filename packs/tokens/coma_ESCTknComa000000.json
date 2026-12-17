@@ -1,0 +1,38 @@
+{
+    "_id": "ESCTknComa000000",
+    "name": "Coma",
+    "img": "icons/svg/unconscious.svg",
+    "type": "token",
+    "system": {
+        "changes": [],
+        "level": 0,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 3,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Marks a comatose unit. Three tokens are gained on going comatose, one is lost each time the unit is damaged, and the unit dies when the last one is removed.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 5500000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillMaintnL2",
+    "name": "Maintenance Lv.2",
+    "type": "skill",
+    "img": "icons/svg/upgrade.svg",
+    "system": {
+        "description": "<p>They say knowing is half the battle, they don't mention the other half is keeping your boomstick in good working order. You have learned how to take care of your gear beyond what is required of a regular footsoldier. You know how to repair things and to keep them in top condition. This skill also allows you to make general repairs to objects and buildings. When paired with the construction skill, this allows you to jury-rig less desirable parts into something that kinda works.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 250,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - At the start of a battle, choose one weapon used by this unit, it gains the Reliable property. If the weapon has the Unreliable property, it loses one level of that property instead.\nLv.2 - Once per battle, whenever your weapon would jam, you may instead reroll your attack roll."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 2600000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

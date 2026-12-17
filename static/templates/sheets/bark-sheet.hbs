@@ -1,0 +1,12 @@
+<div class="{{cssClass}} bark-sheet">
+    <header class="sheet-header">
+        <img src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" height="64" width="64" />
+        <h1><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+    </header>
+
+    <section class="content">
+        <div class="itemSection">
+            {{> "esc.barks-editor" sounds=system.sounds barkTriggers=config.barkTriggers soundsPath="system.sounds"}}
+        </div>
+    </section>
+</div>

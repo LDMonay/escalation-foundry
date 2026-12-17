@@ -1,0 +1,58 @@
+{
+    "_id": "ESCStnKnockDwn00",
+    "name": "Knocked Down",
+    "img": "systems/escalation/icons/Knocked Down.webp",
+    "type": "stance",
+    "system": {
+        "changes": [
+            {
+                "key": "system.profile.stanceBonus",
+                "type": "add",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.aim",
+                "type": "subtract",
+                "value": 4,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.melee",
+                "type": "subtract",
+                "value": 4,
+                "phase": "initial",
+                "priority": null
+            }
+        ]
+    },
+    "disabled": false,
+    "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+    },
+    "description": "<p>Raises Profile by 2. Lowers Aim and Melee by 4.</p>",
+    "origin": null,
+    "tint": "#ffffff",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 1,
+    "folder": null,
+    "sort": 300000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

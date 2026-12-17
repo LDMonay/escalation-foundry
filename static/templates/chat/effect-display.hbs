@@ -1,0 +1,40 @@
+<div class="escalation chat-card effect-display">
+    <header class="card-header">
+        <img class="card-icon" src="{{img}}" alt="{{name}}"/>
+        <div class="card-titles">
+            <h3 class="item-name">{{name}}</h3>
+            <span class="card-subtitle">{{typeLabel}}</span>
+        </div>
+    </header>
+
+    {{#if isToken}}
+        <div class="stat-grid">
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.EffectLevel.Name"}}</span>
+                <span class="chip-value">{{level}}</span>
+            </div>
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.EffectAmount.Name"}}</span>
+                <span class="chip-value">{{amount}}</span>
+            </div>
+            {{#if permanent}}
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.EffectPermanent.Name"}}</span>
+            </div>
+            {{/if}}
+        </div>
+    {{/if}}
+
+    {{#if description}}
+        <div class="description">
+            <div class="description-content">{{{description}}}</div>
+        </div>
+    {{/if}}
+
+    <div class="card-actions">
+        <button class="apply apply-effect apply-block" data-action="applyActiveEffect" data-tooltip="{{localize "ESC.ApplyEffect"}}">
+            <i class="fas fa-check"></i>
+            <span class="apply-label">{{localize "ESC.ApplyToSelected"}}</span>
+        </button>
+    </div>
+</div>

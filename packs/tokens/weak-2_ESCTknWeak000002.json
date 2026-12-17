@@ -1,0 +1,46 @@
+{
+    "_id": "ESCTknWeak000002",
+    "name": "Weak 2",
+    "img": "icons/svg/sword.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.melee",
+                "type": "subtract",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 2,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Lowers Melee by this effect's level, worsening melee attacks and Defense.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 500000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

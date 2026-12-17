@@ -1,0 +1,38 @@
+{
+    "_id": "ESCPrmVigilanc00",
+    "name": "Vigilance",
+    "img": "icons/svg/eye.svg",
+    "type": "token",
+    "system": {
+        "changes": [],
+        "level": 1,
+        "permanent": true
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Increases the range at which Stealthed units are spotted by 2 squares for each level of this effect.</p>",
+    "origin": null,
+    "tint": "#4caf50",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 5500000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

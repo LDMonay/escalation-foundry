@@ -1,0 +1,44 @@
+{
+    "_id": "ESCEnvNewMoon000",
+    "name": "New Moon / Darkness",
+    "img": "icons/svg/blind.svg",
+    "type": "standard",
+    "system": {
+        "changes": [
+            {
+                "key": "system.saves.awareness.value",
+                "type": "subtract",
+                "value": 4,
+                "phase": "initial",
+                "priority": null
+            }
+        ]
+    },
+    "disabled": false,
+    "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+    },
+    "description": "<p>Lowers the Awareness save by 4.</p><p>Attacks against unilluminated targets take -2 accuracy.</p><p>Unilluminated units have Concealment.</p><p>All unilluminated units may begin combat with permanent Stealth 6.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 800000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

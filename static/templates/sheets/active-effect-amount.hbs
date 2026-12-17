@@ -1,0 +1,14 @@
+<section class="tab {{#if tab.active}}active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <fieldset>
+        <legend>{{localize "ESC.EffectAmount.Name"}}</legend>
+        <div class="form-group">
+            <label>{{localize "ESC.EffectAmount.Name"}}</label>
+            <div class="form-fields">
+                <input type="number" name="duration.value" value="{{amount}}" min="0" step="1">
+                <input type="hidden" name="duration.units" value="rounds">
+            </div>
+            <p class="hint">{{localize "ESC.EffectAmount.Hint"}}</p>
+        </div>
+        <p class="hint">{{localize "ESC.EffectTokenChangeHint"}}</p>
+    </fieldset>
+</section>

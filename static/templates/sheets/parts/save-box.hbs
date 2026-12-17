@@ -1,0 +1,16 @@
+{{!-- One saving throw on the unit sheet. A save is either a target number or, for units that simply
+      cannot fail it, invulnerable — in which case the number is replaced by the marker. The toggle is a
+      hidden checkbox behind the shield, matching the sheet's other state controls. Callers pass the save
+      key and its label. --}}
+<div class="resource-item stat-box save-box{{#if save.invulnerable}} invulnerable{{/if}}">
+    <span class="box-label">{{label}}</span>
+    {{#if save.invulnerable}}
+        <span class="save-value invulnerable-marker">{{localize "ESC.Saves.InvulnerableShort"}}</span>
+    {{else}}
+        <input data-tooltip="system.saves.{{key}}.value" class="smallInput" type="text" name="system.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
+    {{/if}}
+    <label class="save-invulnerable-toggle{{#if save.invulnerable}} active{{/if}}" data-tooltip="{{localize "ESC.Saves.InvulnerableHint"}}">
+        <input type="checkbox" name="system.saves.{{key}}.invulnerable" {{checked save.invulnerable}} />
+        <i class="fas fa-shield-halved"></i>
+    </label>
+</div>

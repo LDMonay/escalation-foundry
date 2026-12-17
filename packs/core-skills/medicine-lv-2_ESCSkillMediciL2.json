@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillMediciL2",
+    "name": "Medicine Lv.2",
+    "type": "skill",
+    "img": "icons/svg/heal.svg",
+    "system": {
+        "description": "<p>To you, bodies are just tubes, fibers and a little extra. You have learned how to repair the human body using all the tools at your disposal. You may use this skill to do surgery, collect organs from dead or warm bodies, generally act as a doctor, research toxins and other biohazards, etc.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 350,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Gain a Minor action, it may only be used for medical gear (reloading or using the item).\nLv.2 - Instead of a minor action, gain an Action, it may only be used for medical gear (reloading or using the item)."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 3800000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

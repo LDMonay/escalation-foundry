@@ -1,0 +1,53 @@
+{
+    "_id": "ESCTknStunned000",
+    "name": "Stunned",
+    "img": "icons/svg/paralysis.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.actions",
+                "type": "override",
+                "value": 0,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.minorActions",
+                "type": "override",
+                "value": 0,
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 1,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>The unit cannot take any actions, including minor actions.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 5400000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

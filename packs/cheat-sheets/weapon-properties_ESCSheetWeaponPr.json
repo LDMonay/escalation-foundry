@@ -1,0 +1,59 @@
+{
+    "_id": "ESCSheetWeaponPr",
+    "name": "Weapon Properties",
+    "pages": [
+        {
+            "_id": "ESCPageWeaponPro",
+            "name": "Weapon Properties",
+            "type": "text",
+            "title": {
+                "show": true,
+                "level": 1
+            },
+            "image": {},
+            "text": {
+                "content": "<p>Properties printed on a weapon's profile. When a property has a level, it is written after its name (<strong>Recoil 2</strong>, <strong>Reload 2</strong>) and that level is the value the entry below refers to.</p>\n<h2>Accuracy and stability</h2>\n<h3>Recoil</h3>\n<p>Each time this weapon is used, you add an accuracy penalty to all subsequent attacks equal to the Recoil level until the start of your next turn. This stacks with itself.</p>\n<h3>Unstable</h3>\n<p>This weapon requires a level of stability (half-cover or crouching) in order to be used without an accuracy penalty equal to the level of this property.</p>\n<h3>Very Unstable</h3>\n<p>This weapon requires a high level of stability (being prone, improved cover or spending an action to deploy it onto a piece of cover) in order to be used without an accuracy penalty equal to the level of this property.</p>\n<h3>Inaccurate</h3>\n<p>This weapon cannot benefit from the aiming or feinting action. If this property has a level, apply that level as an additional penalty to accuracy when attacking with the weapon over its first range increment, this penalty being applied for each range increment over the first.</p>\n<h3>Accurate</h3>\n<p>When taking the aiming or feinting action, the unit gets an additional bonus to their accuracy equal to the level of this property.</p>\n<h2>Reliability</h2>\n<h3>Reliable</h3>\n<p>When rolling a natural 1, this weapon doesn't jam. It merely misses.</p>\n<h3>Unreliable</h3>\n<p>This increases the jamming range by an amount equal to the level of this property.</p>\n<h2>Reloading</h2>\n<h3>Reload</h3>\n<p>When reloading, instead of the default reload time, the unit must spend a number of actions equal to the level of this property.</p>\n<h3>Swift Reload</h3>\n<p>When reloading, the unit can spend a minor action to reload this weapon.</p>\n<h3>Power Reload</h3>\n<p>When reloading, the unit must spend an amount of power equal to the level of this property.</p>\n<h2>Melee and movement</h2>\n<h3>Scatter</h3>\n<p>When used at point-blank range, enemies may not act against you. The unit does not incur the shooting into melee penalty if no other allies than themselves is engaged into melee.</p>\n<h3>Safe</h3>\n<p>When shooting into melee, you do not suffer any penalty. This does not prevent AoOs.</p>\n<h3>Silent</h3>\n<p>When used, this weapon does not cause the unit to be revealed (lose their Cloaked or Stealth tokens).</p>\n<h3>Skirmish</h3>\n<p>At any point during the attack, the attacker may move up to a number of squares equal to the level of this property. Not all squares have to be used at the same point, this movement triggers actions of opportunity as normal.</p>\n<p><em>Example: a Skirmish 2 weapon user could, as an attack, move one square, attack, then move another square.</em></p>\n<h2>On a hit</h2>\n<h3>Inflict</h3>\n<p>When this weapon hits, this attack's target receives one or more tokens. In parenthesis, a save may be listed. A unit with a save value equal or higher than the listed save does not suffer the effects of the property.</p>\n<p><em>Example: <strong>Inflict 2 Bleed 10 (GRIT 10)</strong> means two Bleed 10 tokens are added to the attack's target, unless the target has GRIT 10 or more.</em></p>\n<h3>Gain</h3>\n<p>When the weapon is used to attack, the weapon's user receives one or more tokens. Like Inflict, in parenthesis, a save may be listed.</p>\n<p><em>Example: <strong>Gain Exposed (AWAR 10)</strong> means the user receives an Exposed token unless they have AWARENESS 10 or more.</em></p>\n<h3>Knockdown</h3>\n<p>When this weapon hits, it may knock the target down, forcing the Knocked Down stance on the target. In parenthesis, a potential save.</p>\n<h3>Knockback</h3>\n<p>When this weapon hits, it pushes the target away from the source of the hit. The target is forcefully moved a number of squares equal to the level of this property. In parenthesis, a potential save.</p>\n<h2>Range</h2>\n<h3>MinRange</h3>\n<p>This weapon may only attack targets located a number of squares away equal or higher than the level of this property.</p>\n<h3>MaxRange</h3>\n<p>This weapon may only fire at targets located a number of squares away equal or lower than the level of this property.</p>",
+                "format": 1
+            },
+            "video": {
+                "controls": true,
+                "volume": 0.5
+            },
+            "src": null,
+            "sort": 100000,
+            "ownership": {
+                "default": -1
+            },
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": null,
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "categories": [],
+    "folder": null,
+    "sort": 100000,
+    "ownership": {
+        "default": 2
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

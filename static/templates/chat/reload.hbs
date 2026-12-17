@@ -1,0 +1,29 @@
+<div class="escalation chat-card reload">
+    <header class="card-header">
+        <img class="card-icon" src="{{item.img}}" alt="{{item.name}}"/>
+        <div class="card-titles">
+            <h3 class="item-name">{{item.name}}</h3>
+            <span class="card-subtitle">{{localize "ESC.Reloaded"}}</span>
+        </div>
+    </header>
+
+    <div class="stat-grid">
+        <div class="stat-chip">
+            <span class="chip-label">{{#if (eq item.system.weaponType "ranged")}}{{localize "ESC.Ammo"}}{{else}}{{localize "ESC.Uses"}}{{/if}}</span>
+            <span class="chip-value">{{item.system.capacity.value}} / {{item.system.capacity.max}}</span>
+        </div>
+        {{#if item.system.actionsToUse}}
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.Actions"}}</span>
+                <span class="chip-value">{{item.system.actionsToUse}}</span>
+            </div>
+        {{/if}}
+    </div>
+
+    {{#if item.system.properties}}
+        <div class="card-panel properties">
+            <h4 class="panel-title">{{localize "ESC.Properties"}}</h4>
+            <div>{{item.system.properties}}</div>
+        </div>
+    {{/if}}
+</div>

@@ -1,0 +1,21 @@
+{{!--
+  Contents of the floating panel shown when a pawn is hovered with Ctrl held (see
+  ESCTokenEffectsTooltip). One row per active effect, each leading with the effect's tinted shape in the
+  same visual language as the unit sheet's effect bar: temporary Token effects are circles, permanent
+  Token and Standard effects are squares, Stances are pentagons. Token effects lead with their stack
+  amount; the other types show their name alone. The level is deliberately absent: effect names carry it
+  already ("Tranq 10"), so printing it again would read as "Tranq 10 10".
+--}}
+<ul class="token-effects-tooltip-list">
+    {{#each effects as |effect|}}
+        <li class="token-effect-row {{#if effect.disabled}}effect-disabled{{/if}}">
+            <span class="token-effect-shape {{effect.shapeClass}}" {{#if effect.tint}}style="--effect-tint: {{effect.tint}};"{{/if}}>
+                <img class="token-effect-icon" src="{{effect.img}}" alt="" />
+            </span>
+            <span class="token-effect-label">
+                {{#if effect.isToken}}<span class="token-effect-amount">{{effect.amount}}</span>{{/if}}
+                <span class="token-effect-name">{{effect.name}}</span>
+            </span>
+        </li>
+    {{/each}}
+</ul>

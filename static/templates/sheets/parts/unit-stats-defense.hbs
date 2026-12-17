@@ -1,0 +1,62 @@
+<div class="defense-stats flexcol">
+    <div class="defense-row">
+        <button type="button" class="displayDefenses">Show</button>
+
+        <div class="resource-item stat-box defense-box">
+            <span class="box-label profile-label"><i class="fas fa-bullseye label-flair"></i>Profile</span>
+            <div class="defense-values">
+                <div class="defense-field">
+                    <span class="field-cap">Total</span>
+                    <input class="smallInput" type="text" value="{{system.profile.total}}" data-dtype="Number" disabled />
+                </div>
+                <span class="op">=</span>
+                <div class="defense-field">
+                    <span class="field-cap">Base</span>
+                    <input data-tooltip="system.profile.base" class="smallInput" type="text" name="system.profile.base" value="{{system.profile.base}}" data-dtype="Number" />
+                </div>
+                <span class="op">+</span>
+                <div class="defense-field">
+                    <span class="field-cap">Stance</span>
+                    <input data-tooltip="system.profile.stanceBonus" class="smallInput" type="text" name="system.profile.stanceBonus" value="{{system.profile.stanceBonus}}" data-dtype="Number" disabled />
+                </div>
+                <span class="op">+</span>
+                <div class="defense-field">
+                    <span class="field-cap">Misc</span>
+                    <input data-tooltip="system.profile.miscBonus" class="smallInput" type="text" name="system.profile.miscBonus" value="{{system.profile.miscBonus}}" data-dtype="Number" />
+                </div>
+            </div>
+        </div>
+
+        <div class="resource-item stat-box defense-box">
+            <span class="box-label defense-label"><i class="fas fa-shield-halved label-flair"></i>Defense</span>
+            <div class="defense-values">
+                <div class="defense-field">
+                    <span class="field-cap">Total</span>
+                    <input class="smallInput" type="text" value="{{system.defense.total}}" data-dtype="Number" disabled />
+                </div>
+                <span class="op">=</span>
+                <div class="defense-field">
+                    <span class="field-cap">Base</span>
+                    <input data-tooltip="system.defense.base" class="smallInput" type="text" name="system.defense.base" value="{{system.defense.base}}" data-dtype="Number" />
+                </div>
+                <span class="op">+</span>
+                <div class="defense-field">
+                    <span class="field-cap">Stance</span>
+                    <input data-tooltip="system.defense.stanceBonus" class="smallInput" type="text" name="system.defense.stanceBonus" value="{{system.defense.stanceBonus}}" data-dtype="Number" disabled />
+                </div>
+                <span class="op">+</span>
+                <div class="defense-field">
+                    <span class="field-cap">Misc</span>
+                    <input data-tooltip="system.defense.miscBonus" class="smallInput" type="text" name="system.defense.miscBonus" value="{{system.defense.miscBonus}}" data-dtype="Number" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{! Saves }}
+    <div class="saves-grid">
+        {{> "esc.save-box" key="grit" label=(localize "ESC.Grit") save=system.saves.grit}}
+        {{> "esc.save-box" key="awareness" label=(localize "ESC.Awareness") save=system.saves.awareness}}
+        {{> "esc.save-box" key="morale" label=(localize "ESC.Morale") save=system.saves.morale}}
+    </div>
+</div>

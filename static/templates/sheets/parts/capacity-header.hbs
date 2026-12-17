@@ -1,0 +1,16 @@
+{{!-- Header cell for an item's capacity cap, doubling as the switch for what that cap means: a reload
+      cap ("Max <noun>") or a starting charge ("Initial <noun>") that only a post-combat restore refills.
+      The mode is a state rather than a value, so the header itself is the control and the checkbox is
+      hidden. Callers pass the noun, e.g. {{> "esc.capacity-header" noun=(localize "ESC.Ammo")}}. --}}
+<th class="capacity-header">
+    <label class="capacity-mode{{#if system.capacity.restoreOnly}} active{{/if}}" data-tooltip="{{localize "ESC.Capacity.RestoreOnlyHint"}}">
+        <input type="checkbox" name="system.capacity.restoreOnly" {{checked system.capacity.restoreOnly}} />
+        {{#if system.capacity.restoreOnly}}
+            <i class="fas fa-rotate-left"></i>
+            <span>{{localize "ESC.Capacity.InitialOf" noun=noun}}</span>
+        {{else}}
+            <i class="fas fa-rotate-right"></i>
+            <span>{{localize "ESC.Capacity.MaxOf" noun=noun}}</span>
+        {{/if}}
+    </label>
+</th>

@@ -1,0 +1,60 @@
+{
+    "_id": "ESCTknImpervio01",
+    "name": "Impervious 1",
+    "img": "icons/svg/holy-shield.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.saves.grit.value",
+                "type": "add",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.saves.awareness.value",
+                "type": "add",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.saves.morale.value",
+                "type": "add",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 1,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Raises Grit, Awareness and Morale saves by this effect's level.</p>",
+    "origin": null,
+    "tint": "#4caf50",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 3100000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

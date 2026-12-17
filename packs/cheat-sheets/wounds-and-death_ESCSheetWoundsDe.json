@@ -1,0 +1,59 @@
+{
+    "_id": "ESCSheetWoundsDe",
+    "name": "Wounds & Death",
+    "pages": [
+        {
+            "_id": "ESCPageWoundsDea",
+            "name": "Wounds & Death",
+            "type": "text",
+            "title": {
+                "show": true,
+                "level": 1
+            },
+            "image": {},
+            "text": {
+                "content": "<p>Regular units that lose all their HP are dead and cannot be revived. Heroes, player characters and some other units may survive this for a time by going comatose, this causes the unit to go Unconscious.</p>\n<h2>Being unconscious</h2>\n<p>An unconscious unit cannot take any action whatsoever (including minor actions and reactions). They lose any active stances. Their Defense becomes 0. They get +2 Profile for being on the ground. If they had any Stealth tokens, they lose them.</p>\n<p>A unit that becomes Unconscious as a result of a coma has 1 HP.</p>\n<h2>Coma tokens</h2>\n<p>When going comatose, the unit gets 3 Coma tokens. Upon removing the last Coma token, the unit dies. Each time the unit is damaged, it loses a Coma token.</p>\n<h2>Stabilizing</h2>\n<p>Items and abilities can stabilize a comatose unit. When stabilized, the unit loses all of its Coma tokens but does not die. They may remain safely unconscious if they wish. If they decide to wake, they are Knocked Down.</p>\n<h2>Effects triggering on death</h2>\n<p>All effects that would trigger on death of the unit trigger if that unit goes comatose instead.</p>\n<h2>Reaper tokens</h2>\n<p>These special tokens mark the unit for death. It prevents the unit from going into a coma as they reach 0 HP, causing instant death instead.</p>\n<p>At the GM's discretion, PCs may be exempt from this, losing a Coma token for each Reaper token instead, as you would with conflicting tokens.</p>",
+                "format": 1
+            },
+            "video": {
+                "controls": true,
+                "volume": 0.5
+            },
+            "src": null,
+            "sort": 100000,
+            "ownership": {
+                "default": -1
+            },
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": null,
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "categories": [],
+    "folder": null,
+    "sort": 200000,
+    "ownership": {
+        "default": 2
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

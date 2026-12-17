@@ -1,0 +1,47 @@
+{{!--
+    Shared barks sound-list editor. Renders a document's bark sound effects with controls to add, remove
+    and preview them. Included with:
+      sounds       — the sound entries to render
+      barkTriggers — the valid trigger set
+      soundsPath   — dot-path of the sounds array on the sheet's document, used both for input `name`
+                     binding and (via the container's data attribute) by the add/remove handlers
+                     (e.g. "system.sounds" on a bark item, "system.bark.sounds" on a bark-bearing item).
+--}}
+<div class="barks-editor" data-sounds-path="{{soundsPath}}">
+    <div class="barks-header flexrow">
+        <label class="section-label">{{localize "ESC.Barks.Sounds"}}</label>
+        <a class="bark-create" data-tooltip="ESC.Barks.Add"><i class="fas fa-plus"></i></a>
+    </div>
+
+    <ul class="barks-list item-list">
+        {{#each sounds as |sound index|}}
+            <li class="bark-row flexrow" data-index="{{index}}">
+                <select class="bark-trigger" name="{{../soundsPath}}.{{index}}.trigger">
+                    {{selectOptions ../barkTriggers selected=sound.trigger localize=true}}
+                </select>
+                <file-picker
+                    class="bark-path"
+                    type="audio"
+                    name="{{../soundsPath}}.{{index}}.path"
+                    value="{{sound.path}}"
+                    placeholder="{{localize 'ESC.Barks.Path'}}"
+                ></file-picker>
+                <input
+                    class="bark-volume"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    name="{{../soundsPath}}.{{index}}.volume"
+                    value="{{sound.volume}}"
+                    data-dtype="Number"
+                    data-tooltip="ESC.Barks.Volume"
+                />
+                <div class="item-controls">
+                    <a class="bark-preview" data-tooltip="ESC.Barks.Preview"><i class="fas fa-play"></i></a>
+                    <a class="bark-delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+        {{/each}}
+    </ul>
+</div>

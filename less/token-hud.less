@@ -1,0 +1,7 @@
+// The status-effect palette is a fixed-height grid with auto-sized rows. Core's default
+// `align-content` stretches those rows to fill the container, so when the palette holds fewer
+// statuses than fill it the rows spread apart with large vertical gaps. Packing the rows to the
+// top keeps them at their natural `--effect-size` height, tight against one another.
+#token-hud .status-effects {
+    align-content: start;
+}

@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillConstrL2",
+    "name": "Construction Lv.2",
+    "type": "skill",
+    "img": "icons/svg/castle.svg",
+    "system": {
+        "description": "<p>Big or small, you know how to get things done. Using proper tools and proper raw resources, you are able to show off your understanding of architecture and the arts of fabrication. This skill mostly applies to making new items and structures, not to repairing existing ones. It must be used in partnership with other skills (such as Tech Use, Spycraft, Scholastic) for more specialized gear or structure, unless you already have a blueprint, which should give you the information you require.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 300,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Allow construction of Simple structures when fortifying a position.\nLv.2 - Allow construction of Intermediate structures when fortifying a position. Simple structures cost -1 time to build."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 500000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

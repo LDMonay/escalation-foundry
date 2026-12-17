@@ -1,0 +1,124 @@
+<div class="{{cssClass}}">
+    <header class="sheet-header">
+        <img src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" height="64" width="64" />
+        <h1><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+    </header>
+
+    {{! Navigation }}
+    <nav class="sheet-tabs tabs" data-group="main" aria-role="Form Tab Navigation">
+        <a class="item" data-tab="fields">{{localize "ESC.UnitTemplate.Fields"}}</a>
+        <a class="item" data-tab="items">{{localize "ESC.UnitTemplate.Items"}}</a>
+        <a class="item" data-tab="effects">{{localize "ESC.Effects"}}</a>
+    </nav>
+
+    <section class="content">
+        {{! Fields tab — base stats seeded onto the actor when the template is applied. }}
+        <div class="tab" data-group="main" data-tab="fields">
+            <div class="fields-toolbar flexrow">
+                <p class="hint">{{localize "ESC.UnitTemplate.FieldsHint"}}</p>
+                {{#if isOwned}}
+                    <button type="button" class="reapply-template">
+                        <i class="fas fa-rotate"></i> {{localize "ESC.UnitTemplate.Reapply"}}
+                    </button>
+                {{/if}}
+            </div>
+
+            <div class="template-fields">
+                <label class="field">
+                    <span>{{localize "ESC.MaxPoints"}}</span>
+                    <input type="number" name="system.maxPoints" value="{{system.maxPoints}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Health"}}</span>
+                    <input type="number" name="system.hp" value="{{system.hp}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Power"}}</span>
+                    <input type="number" name="system.power" value="{{system.power}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Heat"}}</span>
+                    <input type="number" name="system.heat" value="{{system.heat}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Actions"}}</span>
+                    <input type="number" name="system.actions" value="{{system.actions}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.MinorActions"}}</span>
+                    <input type="number" name="system.minorActions" value="{{system.minorActions}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Aim"}}</span>
+                    <input type="number" name="system.aim" value="{{system.aim}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Melee"}}</span>
+                    <input type="number" name="system.melee" value="{{system.melee}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.Speed"}}</span>
+                    <input type="number" name="system.speed" value="{{system.speed}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.DefenseTypes.Profile"}}</span>
+                    <input type="number" name="system.profile" value="{{system.profile}}" placeholder="—" />
+                </label>
+                <label class="field">
+                    <span>{{localize "ESC.DefenseTypes.Defense"}}</span>
+                    <input type="number" name="system.defense" value="{{system.defense}}" placeholder="—" />
+                </label>
+                {{! Saves carry an invulnerable marker beside their number; the number is disabled (and
+                    ignored on apply) while the marker is set.}}
+                {{#each saveFields as |save|}}
+                    <div class="field save-field">
+                        <span>{{localize save.label}}</span>
+                        <input type="number" name="system.{{save.key}}" value="{{save.value}}" placeholder="—" {{#if save.invulnerable}}disabled{{/if}} />
+                        <label class="save-invulnerable-toggle{{#if save.invulnerable}} active{{/if}}" data-tooltip="{{localize "ESC.Saves.InvulnerableHint"}}">
+                            <input type="checkbox" name="system.{{save.key}}Invulnerable" {{checked save.invulnerable}} />
+                            <i class="fas fa-shield-halved"></i>
+                        </label>
+                    </div>
+                {{/each}}
+            </div>
+
+            <div class="itemSection description">
+                <div class="editor-wrapper">
+                    <prose-mirror name="system.description" value="{{system.description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
+                </div>
+            </div>
+
+            {{> "esc.item-footer"}}
+        </div>
+
+        {{! Items tab — base items copied onto the actor on apply. Drag items here to add them. }}
+        <div class="tab" data-group="main" data-tab="items">
+            <section class="template-items items flexcol">
+                <header class="item-list-header flexrow">
+                    <div class="name">{{localize "ESC.UnitTemplate.Items"}}</div>
+                </header>
+                <p class="hint">{{localize "ESC.UnitTemplate.ItemsHint"}}</p>
+
+                <ol class="item-list">
+                    {{#each templateItems as |item|}}
+                        <li class="item flexrow" data-index="{{item.index}}">
+                            <div class="name flexrow">
+                                <img class="icon" src="{{item.img}}" title="{{item.name}}" />
+                                <span>{{item.name}}</span>
+                            </div>
+                            <span class="item-type-badge">{{localize item.typeLabel}}</span>
+                            <div class="item-controls">
+                                <a class="template-item-delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
+                </ol>
+            </section>
+        </div>
+
+        {{! Effects tab — transfers to the actor while the template is attached (e.g. stances). }}
+        <div class="tab" data-group="main" data-tab="effects">
+            {{> "esc.item-effects" effects=ownEffects transfer=true}}
+        </div>
+    </section>
+</div>

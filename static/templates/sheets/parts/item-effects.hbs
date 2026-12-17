@@ -1,0 +1,36 @@
+{{!--
+    Reusable Active Effects list for item sheets.
+    Parameters (passed via the partial invocation):
+      - effects:  prepared effect rows to display (see ESCItemSheet#_prepareContext)
+      - transfer: true for the owner-applied "Effects" list, false for the stored "Applied Effects" list.
+                  Written into the create buttons so new effects land in the correct bucket.
+    A single list holds every effect type (Standard / Token / Stance); each row shows its type.
+--}}
+<section class="effects flexcol" data-transfer="{{transfer}}">
+    <header class="effect-list-header flexrow">
+        <div class="name">{{localize "ESC.EffectType"}}</div>
+        <div class="item-controls effect-create-controls" data-type="ActiveEffect">
+            <a class="item-create" data-action="create" data-effect-type="standard" data-transfer="{{transfer}}" data-tooltip="ESC.EffectTypes.Standard"><i class="fas fa-plus"></i> {{localize "ESC.EffectTypes.Standard"}}</a>
+            <a class="item-create" data-action="create" data-effect-type="token" data-transfer="{{transfer}}" data-tooltip="ESC.EffectTypes.Token"><i class="fas fa-plus"></i> {{localize "ESC.EffectTypes.Token"}}</a>
+            <a class="item-create" data-action="create" data-effect-type="stance" data-transfer="{{transfer}}" data-tooltip="ESC.EffectTypes.Stance"><i class="fas fa-plus"></i> {{localize "ESC.EffectTypes.Stance"}}</a>
+        </div>
+    </header>
+
+    <ol class="effect-list">
+        {{#each effects as |effect|}}
+            <li class="effect flexrow draggable {{#if effect.disabled}}effect-disabled{{/if}}" data-effect-id="{{effect.id}}">
+                <img src="{{effect.img}}" alt="{{effect.name}}" class="icon" />
+                <span class="name">{{effect.name}}</span>
+                <span class="effect-type-badge">{{localize effect.typeLabel}}</span>
+                {{#if effect.isTokenEffect}}
+                    <span class="effect-level">{{localize "ESC.EffectLevel.Name"}} {{effect.level}}</span>
+                {{/if}}
+                <div class="item-controls effect-controls" data-type="ActiveEffect">
+                    <a data-action="toggle" data-tooltip="ESC.ToggleEffect"><i class="fas {{#if effect.disabled}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
+                    <a data-action="edit" data-tooltip="ESC.Edit"><i class="fas fa-edit"></i></a>
+                    <a data-action="delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+        {{/each}}
+    </ol>
+</section>

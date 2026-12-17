@@ -1,0 +1,113 @@
+// Floating panel listing a hovered pawn's active effects while Ctrl is held (see
+// ESCTokenEffectsTooltip). It lives on the body rather than inside an application window, so its rules
+// are written flat instead of nested under `.escalation`. The effect shapes repeat the unit sheet's
+// effect bar so the same vocabulary reads on the canvas: circles tick down, squares are permanent
+// stacks, pentagons are stances.
+.token-effects-tooltip {
+    position: fixed;
+    // Above the canvas and any open sheet, matching how core floats its own tooltips.
+    z-index: calc(var(--z-index-tooltip, 9999) - 1);
+    left: 0;
+    top: 0;
+    max-width: 22rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.92);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-family: var(--font-primary);
+    font-size: var(--font-size-14);
+    // The panel only reports state: it must never swallow a click meant for the pawn beneath it.
+    pointer-events: none;
+    // Hidden with `visibility` rather than `display` so the panel can still be measured for placement
+    // before it is revealed.
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 100ms ease;
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .token-effects-tooltip-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .token-effect-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    // A disabled effect is listed but dimmed, as it is on the sheet's effect bar.
+    .token-effect-row.effect-disabled {
+        opacity: 0.5;
+    }
+
+    .token-effect-shape {
+        --effect-tint: rgba(255, 255, 255, 0.14);
+        position: relative;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 3px;
+        border-radius: 5px;
+        background: var(--effect-tint);
+    }
+
+    // Temporary token effects (those that tick down) read as circular; permanent stacks stay square.
+    .token-effect-temporary {
+        border-radius: 50%;
+    }
+
+    // Stance effects read as pentagons, drawn by a clipped `::before` backdrop so the icon above it is
+    // left unclipped.
+    .token-effect-stance {
+        --pentagon: @esc-effect-pentagon;
+        background: transparent;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--effect-tint);
+            clip-path: var(--pentagon);
+        }
+    }
+
+    .token-effect-icon {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: none;
+        background: none;
+    }
+
+    .token-effect-label {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        white-space: nowrap;
+    }
+
+    .token-effect-name {
+        font-weight: 600;
+    }
+
+    // The leading stack amount of a Token effect, kept quieter than the name.
+    .token-effect-amount {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.85;
+    }
+}

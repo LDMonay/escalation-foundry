@@ -1,0 +1,41 @@
+{{!--
+  Compact bar of the actor's active effects, shown above the weapons list. Each effect is a tinted tile
+  whose shape reflects its type: temporary Token effects are circles, permanent Token and Standard effects
+  are squares, Stances are pentagons. Hovering reveals the name (plus amount/level for Token effects) and an
+  action overlay. Click a tile to edit it, ctrl-click to post it to chat, shift-click to delete it; tiles are
+  also draggable off the bar (see ESCUnitSheet#_onTokenEffectClick and #_onDragStart). Right-clicking a tile
+  opens a menu with the same display/remove actions plus stack adjustment for Token effects (see
+  #_getEffectContextOptions). The create button adds a Token effect; shift-click adds a Standard effect and
+  ctrl-click a Stance (see #_onBarEffectCreate).
+--}}
+<section class="token-effects flexrow">
+    {{#each barEffects as |effect|}}
+        <div class="token-effect draggable {{effect.shapeClass}} {{#if effect.disabled}}effect-disabled{{/if}}" data-effect-id="{{effect.id}}"
+            {{#if effect.tint}}style="--effect-tint: {{effect.tint}};"{{/if}}>
+            <img class="token-effect-icon" src="{{effect.img}}" alt="{{effect.name}}" />
+
+            {{!-- @root: inside {{#each}} the context is the effect, so `editable` must be read from root. --}}
+            {{#if @root.editable}}
+                <div class="token-effect-action edit"><i class="fas fa-pen"></i></div>
+                <div class="token-effect-action chat"><i class="fas fa-eye"></i></div>
+                <div class="token-effect-action delete"><i class="fas fa-xmark"></i></div>
+            {{/if}}
+
+            <div class="token-effect-info">
+                <span class="token-effect-name">{{effect.name}}</span>
+                {{#if effect.isToken}}
+                    <span class="token-effect-meta">
+                        <span>{{localize "ESC.EffectAmount.Name"}}: {{effect.amount}}</span>
+                        <span>{{localize "ESC.EffectLevel.Name"}}: {{effect.level}}</span>
+                    </span>
+                {{/if}}
+            </div>
+        </div>
+    {{/each}}
+
+    {{#if editable}}
+        <a class="token-effect-create" data-action="create" data-effect-type="token" data-tooltip="ESC.Create">
+            <i class="fas fa-plus"></i><span class="token-effect-create-label"></span>
+        </a>
+    {{/if}}
+</section>

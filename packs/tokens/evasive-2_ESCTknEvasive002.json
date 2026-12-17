@@ -1,0 +1,46 @@
+{
+    "_id": "ESCTknEvasive002",
+    "name": "Evasive 2",
+    "img": "icons/svg/invisible.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.profile.miscBonus",
+                "type": "add",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 2,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Raises Profile by this effect's level.</p>",
+    "origin": null,
+    "tint": "#4caf50",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 4700000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

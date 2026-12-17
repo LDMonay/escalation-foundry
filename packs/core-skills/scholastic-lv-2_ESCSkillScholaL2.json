@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillScholaL2",
+    "name": "Scholastic Lv.2",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+        "description": "<p>You have studied enough to make you wonder why you are standing on the battlefield. Then, you remember the amount of money you take in for which you can accurately calculate the compound interest, expected time to retirement and risk margins, and suddenly, it doesn't seem so bad anymore. Scholastic covers most forms of science and general 'book smarts', it helps you understand subjects such as chemistry, mechanics, the economy, statistics and advanced maths. This also allows you to quickly parse through documents upon documents to find relevant information.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 250,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - As an action, target a square within sight. Your total range penalty to accuracy to shoot at this square is reduced by 2 (Min -0). Adjacent allies may benefit from this bonus. Moving from your current location or targeting a different square with this ability makes you lose the bonus. Allies may lose the bonus in the same manner.\nLv.2 - You and your allies may move one square each round without losing the bonus from this skill. In addition, when using this skill's ability, you may apply the bonus to an ally within sight instead of you. In which case, allies adjacent to that ally may also benefit."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 3200000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

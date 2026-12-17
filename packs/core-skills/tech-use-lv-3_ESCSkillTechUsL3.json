@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillTechUsL3",
+    "name": "Tech Use Lv.3",
+    "type": "skill",
+    "img": "icons/svg/video.svg",
+    "system": {
+        "description": "<p>You are adept in the use of technology such as computers, communication equipment, cameras, drones, etc. This skill covers obtaining information from these devices, and may also be used to configure or program new functions in systems that allow it. Tech Use works within what devices allow you to do, it does not allow you to break security systems. (See the Spycraft skill)</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 500,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Allows the use of devices and emplacements requiring Tech Use Lv.1\nLv.2 - Allows the use of devices and emplacements requiring Tech Use Lv.2\nLv.3 - Allows the use of devices and emplacements requiring Tech Use Lv.3"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 3000000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

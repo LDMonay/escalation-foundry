@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillDemoliL1",
+    "name": "Demolition Lv.1",
+    "type": "skill",
+    "img": "icons/svg/explosion.svg",
+    "system": {
+        "description": "<p>It can take months to build a bridge, it takes you seconds to bring it down. This skill allows you to perform acts of wanton mayhem against poor, poor concrete, steel, wood and the ego of architects. If you so choose, you could also take time to disassemble items into their base components, after which they could be used again.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 100,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Once per turn, as an action, destroy a square of an adjacent Simple structure or obstacle. This triggers actions of opportunities from adjacent enemy units. All explosive damage dealt by this unit gains +5 AP against inanimate objects and structures. (Crewed vehicles are considered animated objects.)"
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 700000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

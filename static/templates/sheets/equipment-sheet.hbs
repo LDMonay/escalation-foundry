@@ -1,0 +1,89 @@
+<div class="{{cssClass}}">
+    <header class="sheet-header">
+        <img src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" height="64" width="64" />
+        <h1><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+    </header>
+
+    {{! Navigation }}
+    <nav class="sheet-tabs tabs" data-group="main" aria-role="Form Tab Navigation">
+        <a class="item" data-tab="details">{{localize "ESC.Details"}}</a>
+        <a class="item" data-tab="effects">{{localize "ESC.Effects"}}</a>
+        <a class="item" data-tab="applied">{{localize "ESC.AppliedEffects"}}</a>
+        <a class="item" data-tab="barks">{{localize "ESC.Barks.Label"}}</a>
+    </nav>
+
+    <section class="content">
+        <div class="tab" data-group="main" data-tab="details">
+            <div class="itemSection">
+                <table class="center">
+                    <tr>
+                        <th>Actions to Use</th>
+                        <th>Uses</th>
+                        {{> "esc.capacity-header" noun=(localize "ESC.Uses")}}
+                        <th>Power Cost</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input
+                                class="mediumInput"
+                                type="text"
+                                name="system.actionsToUse"
+                                value="{{system.actionsToUse}}"
+                            />
+                        </td>
+                        <td>
+                            <input
+                                class="mediumInput"
+                                type="text"
+                                name="system.capacity.value"
+                                value="{{system.capacity.value}}"
+                                data-dtype="Number"
+                            />
+                        </td>
+                        <td>
+                            <input
+                                class="mediumInput"
+                                type="text"
+                                name="system.capacity.max"
+                                value="{{system.capacity.max}}"
+                                data-dtype="Number"
+                            />
+                        </td>
+                        <td>
+                            <input
+                                class="mediumInput"
+                                type="text"
+                                name="system.powerCost"
+                                value="{{system.powerCost}}"
+                                data-dtype="Number"
+                            />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="itemSection description">
+                <div class="editor-wrapper">
+                    <prose-mirror name="system.description" value="{{system.description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
+                </div>
+            </div>
+
+            {{> "esc.item-footer" handlingToggle=true}}
+        </div>
+
+        {{! Effects tab }}
+        <div class="tab" data-group="main" data-tab="effects">
+            {{> "esc.item-effects" effects=ownEffects transfer=true}}
+        </div>
+
+        {{! Applied effects tab }}
+        <div class="tab" data-group="main" data-tab="applied">
+            {{> "esc.item-effects" effects=appliedEffects transfer=false}}
+        </div>
+
+        {{! Barks tab }}
+        <div class="tab" data-group="main" data-tab="barks">
+            {{> "esc.item-bark-slot"}}
+        </div>
+    </section>
+</div>

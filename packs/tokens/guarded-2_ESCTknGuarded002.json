@@ -1,0 +1,46 @@
+{
+    "_id": "ESCTknGuarded002",
+    "name": "Guarded 2",
+    "img": "icons/svg/mage-shield.svg",
+    "type": "token",
+    "system": {
+        "changes": [
+            {
+                "key": "system.defense.miscBonus",
+                "type": "add",
+                "value": "@effectiveLevel",
+                "phase": "initial",
+                "priority": null
+            }
+        ],
+        "level": 2,
+        "permanent": false
+    },
+    "disabled": false,
+    "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+    },
+    "description": "<p>Raises Defense by this effect's level.</p>",
+    "origin": null,
+    "tint": "#4caf50",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 5000000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

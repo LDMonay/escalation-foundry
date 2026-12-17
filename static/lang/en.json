@@ -1,0 +1,387 @@
+{
+    "TYPES": {
+        "Item": {
+            "ability": "Ability",
+            "armor": "Armor",
+            "equipment": "Equipment",
+            "bark": "Bark",
+            "skill": "Skill",
+            "weapon": "Weapon",
+            "unitTemplate": "Unit Template"
+        },
+        "Actor": {
+            "unit": "Unit"
+        },
+        "ActiveEffect": {
+            "standard": "Standard",
+            "token": "Token",
+            "stance": "Stance"
+        }
+    },
+
+    "ESC": {
+        "Settings": {
+            "Criticals": {
+                "Name": "Critical Handling",
+                "Hint": "If and how often damage dice explode",
+                "Unlimited": "Unlimited explosion (x)",
+                "Limited": "Explosion limited to 1 (xo)",
+                "None": "No explosion"
+            },
+            "ItemCompendiums": {
+                "Name": "Item Compendiums",
+                "Hint": "Compendiums opened when importing items in an actor sheet",
+                "Label": "Open Item Compendium Configuration",
+                "TypeLabel": "{type} Compendium"
+            },
+            "TeamsConfig": {
+                "Name": "Default Teams",
+                "Hint": "Teams added by default when a new combat is created.",
+                "Label": "Open Teams Configuration",
+                "TitleSettings": "Default Teams Configuration",
+                "TitleCombat": "Combat Teams Configuration",
+                "TeamName": "Team Name",
+                "Color": "Color",
+                "Add": "Add Team",
+                "Remove": "Remove Team",
+                "NewTeam": "New Team"
+            },
+            "ExpandDescriptions": {
+                "Name": "Expand Descriptions in Chat",
+                "Hint": "If checked, item descriptions appear expanded by default in chat messages."
+            },
+            "DarkChatCards": {
+                "Name": "Dark Chat Cards",
+                "Hint": "If checked, this system's chat cards use a dark theme that matches the sheets instead of Foundry's parchment style."
+            },
+            "BarkTriggers": {
+                "Name": "Bark Triggers",
+                "Hint": "Controls which interactions play barks (actor/item sound effects) for you. 'Controlled pawns' only plays barks for tokens you control.",
+                "Never": "Never",
+                "Controlled": "Controlled pawns",
+                "All": "All"
+            },
+            "ActorBarkOdds": {
+                "Name": "Odds of Actor Barks",
+                "Hint": "The chance (0–1) that any individual actor bark trigger plays for you. 0 never plays, 1 always plays. Does not affect item barks."
+            },
+            "BarkRadiusItemUse": {
+                "Name": "Bark Range: Item Use",
+                "Hint": "How far Using, Reloading and Wielding barks carry, in grid squares. Volume fades from full at the pawn to silence at this range."
+            },
+            "BarkRadiusClicked": {
+                "Name": "Bark Range: Clicked",
+                "Hint": "How far the Clicked and Targeted barks carry, in grid squares. Volume fades from full at the pawn to silence at this range."
+            },
+            "BarkRadiusDeath": {
+                "Name": "Bark Range: Death",
+                "Hint": "How far Dying and Revived barks carry, in grid squares. Volume fades from full at the pawn to silence at this range."
+            },
+            "BarkGmAlways": {
+                "Name": "Gamemasters Hear Every Bark",
+                "Hint": "If checked, gamemasters hear every bark at full volume, ignoring range. If unchecked they hear the same falloff as players — but only from a selected token; with nothing selected a gamemaster hears nothing."
+            }
+        },
+
+        "Packs": {
+            "Weapons": "Weapons",
+            "Equipment": "Equipment",
+            "Abilities": "Abilities",
+            "Skills": "Skills",
+            "Armor": "Armor",
+            "UnitTemplates": "Unit Templates",
+            "Created": "Escalation set this world up with {count} compendium(s) for your own content.",
+            "Missing": "The configured compendium \"{pack}\" no longer exists. Pick another one in the Item Compendiums settings."
+        },
+
+        "Combat": {
+            "Done": "Done",
+            "SelectTeam": "Add newly-engaged tokens to this team"
+        },
+
+        "Templates": {
+            "cross": "Cross Template",
+            "xShaped": "X-Shaped Template",
+            "SquareGridOnly": "Escalation templates require a square grid."
+        },
+
+        "DamageTypes": {
+            "Untyped": "Untyped",
+            "Energy": "Energy",
+            "Explosive": "Explosive",
+            "Ballistic": "Ballistic",
+            "Piercing": "Piercing",
+            "Slashing": "Slashing",
+            "Blunt": "Blunt",
+            "Fire": "Fire",
+            "Gravity": "Gravity",
+            "Bleeding": "Bleeding",
+            "Toxic": "Toxic",
+            "Radiation": "Radiation",
+            "Magic": "Magic",
+            "Psi": "Psi",
+            "Holy": "Holy",
+            "Unholy": "Unholy",
+            "True": "True",
+            "All": "All"
+        },
+
+        "DefenseTypes": {
+            "Profile": "Profile",
+            "Defense": "Defense"
+        },
+
+        "WeaponTypes": {
+            "Melee": "Melee",
+            "Ranged": "Ranged"
+        },
+        "WeaponType": "Weapon Type",
+
+        "Effects": "Effects",
+        "AppliedEffects": "Applied Effects",
+        "ToggleEffect": "Toggle Effect",
+        "ApplyEffect": "Apply Effect",
+        "ApplyDamage": "Apply Damage",
+        "ApplyToSelected": "Apply to selected tokens",
+        "NoTokenSelected": "No token selected to apply the effect to.",
+        "EffectType": "Effect Type",
+        "EffectTypes": {
+            "Standard": "Standard",
+            "Token": "Token",
+            "Stance": "Stance",
+            "Hint": "Types the system attaches special behavior to.",
+            "Immutable": "The type is chosen when the effect is created and cannot be changed afterwards."
+        },
+        "EffectLevel": {
+            "Name": "Level",
+            "Hint": "The base level of this Token effect. Use @level or @effectiveLevel in change values to reference it."
+        },
+        "EffectPermanent": {
+            "Name": "Permanent",
+            "Hint": "If checked, this effect's duration never decrements. Its effective level equals Level x Amount."
+        },
+        "EffectAmount": {
+            "Name": "Amount",
+            "Hint": "The number of stacks of this Token effect. Stacking adds to this value rather than creating a new effect.",
+            "Increase": "+1 Stack",
+            "Decrease": "-1 Stack"
+        },
+        "EffectTokenChangeHint": "Use @level for the base level or @effectiveLevel for Level × Amount (permanent only) in change values.",
+        "EffectList": {
+            "Standard": "Standard Effects",
+            "Token": "Token Effects",
+            "Stance": "Stances"
+        },
+
+        "StatusEffects": {
+            "Dead": "Dead",
+            "Unconscious": "Unconscious",
+            "Reaper": "Reaper",
+            "Ready": "Ready",
+            "Aiming": "Aiming",
+            "Feint": "Feint",
+            "Defending": "Defending",
+            "Stealthed": "Stealthed",
+            "Cloaked": "Cloaked",
+            "Surrendering": "Surrendering",
+            "Retreating": "Retreating",
+            "Asleep": "Asleep"
+        },
+
+        "Notifications": {
+            "ItemMacroOnlyOwned": "Item macros can only be created for owned items.",
+            "ItemMacroNoPawn": "Select the pawn you want to act with, then use the macro.",
+            "JamNotOwner": "You do not have permission to jam this weapon."
+        },
+
+        "ActionTypes": {
+            "Use": "Use",
+            "Attack": "Attack",
+            "Reload": "Reload",
+            "Display": "Display in Chat"
+        },
+
+        "Tabs": {
+            "Label": "Sheet Section",
+            "Stats": "Stats",
+            "Notes": "Notes"
+        },
+
+        "Notes": {
+            "Label": "Notes",
+            "Faction": "Faction",
+            "Origin": "Origin",
+            "Title": "Title",
+            "Character": "Character",
+            "Secret": "Secret",
+            "SecretHint": "While set, only this unit's owners can see the Notes tab. Otherwise observers and limited viewers can read it.",
+            "EditHint": "Edit Notes",
+            "Lock": "Lock Notes",
+            "LockHint": "While locked, only this unit's owners can edit its Notes. Unlocked, observers and limited viewers can edit them too.",
+            "NoGM": "A GM must be connected to save changes to this unit's notes."
+        },
+
+        "Create": "Create",
+        "ToggleHandling": "Toggle Handling",
+        "RequireHandling": "Require Handling",
+        "RequireHandlingHint": "This item's armor bonuses and transferred effects only apply while it is being handled.",
+        "RequireHandlingInactive": "Not applied — this item must be handled.",
+        "ToggleJammed": "Toggle Jammed",
+        "Jammed": "Jammed",
+        "JamWeapon": "Jam Weapon",
+        "JamWeaponHint": "Natural 1 — mark this weapon as jammed.",
+        "OpenCompendium": "Open Compendium",
+        "Edit": "Edit",
+        "Delete": "Delete",
+        "Remove": "Remove",
+        "Display": "Display",
+        "Details": "Details",
+
+        "Grit": "Grit",
+        "Awareness": "Awareness",
+        "Morale": "Morale",
+
+        "Saves": {
+            "Label": "Saves",
+            "Abbr": {
+                "Grit": "Grit",
+                "Awareness": "Awar",
+                "Morale": "Morale"
+            },
+            "Invulnerable": "Invulnerable",
+            "InvulnerableShort": "INV",
+            "InvulnerableHint": "Invulnerable — this unit cannot fail this save, so it has no target number."
+        },
+
+        "Health": "Health",
+        "Heat": "Heat",
+        "Aim": "Aim",
+        "Melee": "Melee",
+        "Speed": "Speed",
+        "Tags": "Tags",
+        "PointCost": "Point Cost",
+        "SortByCost": {
+            "Off": "Sort by Point Cost",
+            "Ascending": "Sorted by Point Cost (Lowest First)",
+            "Descending": "Sorted by Point Cost (Highest First)"
+        },
+        "IgnoreCost": "Ignore Cost",
+        "MaxPoints": "Max Points",
+
+        "UnitTemplate": {
+            "Fields": "Fields",
+            "Items": "Items",
+            "FieldsHint": "Base values seeded onto the actor when this template is applied. Leave a field blank to leave the actor's value unchanged.",
+            "ItemsHint": "Drag items here to add them. They are copied onto the actor when the template is applied and removed if it is detached.",
+            "Reapply": "Apply to Actor",
+            "ReapplyTitle": "Re-apply Unit Template",
+            "ReapplyConfirm": "Re-seed this actor's base stats from the template and replace the items it originally supplied? Items you added or edited on the actor are kept; template-supplied items are reset.",
+            "ReapplyDone": "Unit template re-applied to {name}."
+        },
+
+        "Stance": "Stance",
+
+        "Barks": {
+            "Label": "Bark",
+            "Sounds": "Sounds",
+            "Add": "Add Sound",
+            "Preview": "Preview Sound",
+            "Import": "Import from Compendium",
+            "NoCompendium": "No bark compendium is configured. Set one in the Item Compendiums settings, or drag a bark item onto this sheet.",
+            "Path": "Sound File",
+            "Volume": "Volume",
+            "Triggers": {
+                "Selected": "Selected",
+                "SelectedInjured": "Selected (Injured)",
+                "ClickedFriendly": "Clicked (Friendly)",
+                "ClickedNeutral": "Clicked (Neutral)",
+                "ClickedHostile": "Clicked (Hostile)",
+                "Targeted": "Targeted",
+                "Moving": "Moving",
+                "Dying": "Dying",
+                "Revived": "Revived",
+                "Using": "Using",
+                "Reloading": "Reloading",
+                "Wielding": "Wielding"
+            }
+        },
+
+        "Targets": "Targets",
+        "Shots": "Shots",
+        "Strikes": "Strikes",
+        "Mult": "MULT",
+        "Ammo": "Ammo",
+        "NoAmmo": "Not enough ammo",
+        "Uses": "Uses",
+        "NoUses": "Not enough uses",
+        "Actions": "Actions",
+        "MinorActions": "Minor Actions",
+        "Max": "Max",
+
+        "Capacity": {
+            "MaxOf": "Max {noun}",
+            "InitialOf": "Initial {noun}",
+            "RestoreOnlyHint": "Treat this value as the item's initial charge rather than a reload cap. Such an item cannot be reloaded during combat; restoring the unit afterwards refills it to this value."
+        },
+
+        "Restore": {
+            "Label": "Restore",
+            "Hint": "Restore this unit after combat",
+            "Title": "Restore {name}",
+            "Prompt": "Choose what to restore:",
+            "Confirm": "Restore",
+            "Uses": "Refill item uses and ammo",
+            "Health": "Refill health",
+            "Power": "Refill power",
+            "TemporaryEffects": "Remove temporary token effects",
+            "PermanentEffects": "Remove permanent token effects",
+            "Done": "{name} has been restored."
+        },
+
+        "Power": "Power",
+        "PowerCost": "Power Cost",
+        "NoPower": "Not enough power",
+        "Attack": "Attack",
+        "Reload": "Reload",
+        "WeaponReloaded": "Weapon has been reloaded.",
+        "Reloaded": "Has been reloaded.",
+        "Range": "Range",
+        "RangeModifier": "Range Modifier",
+        "ArmorPenetration": "Armor Penetration",
+        "AP": "AP",
+        "Concealment": "Concealment",
+        "ConcealmentStatus": {
+            "Pass": "PASS",
+            "Partial": "PARTIAL",
+            "Odd": "ODD",
+            "Fail": "FAIL"
+        },
+        "Damage": "Damage",
+        "Benefits": "Benefits",
+        "Extras": {
+            "Label": "Extras",
+            "Add": "New Extra",
+            "Enable": "Enable",
+            "Cost": "Pts",
+            "EditMode": "Edit Extras",
+            "BenefitPlaceholder": "Name : what it adds"
+        },
+        "Properties": "Properties",
+        "KeyProperties": {
+            "Title": "{name}: Key Properties",
+            "Tooltip": "Configure key properties",
+            "Hint": "Properties the system acts on, kept apart from the free-text Properties line.",
+            "Save": "Save",
+            "Recoil": "Recoil",
+            "RecoilHint": "Accuracy penalty added on every attack with this weapon, stacking until the unit's next turn. 0 for no recoil."
+        },
+        "Description": "Description",
+
+        "Defenses": "Defenses",
+        "Armor": "Armor",
+        "Weapons": "Weapons",
+        "Equipment": "Equipment",
+        "Skills": "Skills",
+        "Abilities": "Abilities"
+    }
+}

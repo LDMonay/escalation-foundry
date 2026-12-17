@@ -1,0 +1,38 @@
+<table class="center">
+    <tr>
+        <th>Armor Multiplier</th>
+        <th>Damage</th>
+        <th>Dmg Type</th>
+        <th>Ammo</th>
+    </tr>
+    <tr>
+        <td><input class="mediumInput" type="text" name="system.armorMultiplier" value="{{system.armorMultiplier}}" data-dtype="Number" /></td>
+        <td><input class="mediumInput" type="text" name="system.damage" value="{{system.damage}}" /></td>
+        <td>
+            <select style="width:100%; text-align:center;" name="system.damageType">
+                {{selectOptions config.damageTypes selected=system.damageType localize=true}}
+            </select>
+        </td>
+        <td><input class="smallInput" type="text" name="system.capacity.value" value="{{system.capacity.value}}" data-dtype="Number" /></td>
+    </tr>
+    <tr>
+        <th>AP</th>
+        <th>Handedness</th>
+        <th>Range</th>
+        {{> "esc.capacity-header" noun=(localize "ESC.Ammo")}}
+    </tr>
+    <tr>
+        <td><input class="mediumInput" type="text" name="system.armorPenetration" value="{{system.armorPenetration}}" data-dtype="Number" /></td>
+        <td><input type="text" name="system.handedness" value="{{system.handedness}}" /></td>
+        <td><input class="mediumInput" type="text" name="system.range" value="{{system.range}}" data-dtype="Number" /></td>
+        <td><input class="smallInput" type="text" name="system.capacity.max" value="{{system.capacity.max}}" data-dtype="Number" /></td>
+    </tr>
+    <tr>
+        <th>Atk Bonus</th>
+        {{> "esc.properties-header"}}
+    </tr>
+    <tr>
+        <td><input class="mediumInput" type="text" name="system.attackBonus" value="{{system.attackBonus}}" data-dtype="Number" /></td>
+        <td colspan="3"><input type="text" name="system.properties" value="{{system.properties}}" /></td>
+    </tr>
+</table>

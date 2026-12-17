@@ -1,0 +1,59 @@
+{
+    "_id": "ESCSheetTokens00",
+    "name": "Tokens",
+    "pages": [
+        {
+            "_id": "ESCPageTokens000",
+            "name": "Tokens",
+            "type": "text",
+            "title": {
+                "show": true,
+                "level": 1
+            },
+            "image": {},
+            "text": {
+                "content": "<p>Abilities will often give a unit a token, this token represents a type of modifier or effect affecting the unit until the token is removed.</p>\n<p>Upon the end of a turn, remove one token of each type to each unit that has ended their turn.</p>\n<p>Token effects of the same type and level don't stack. Gaining additional tokens of a type and level you already have will just increase the duration of that effect.</p>\n<p>All tokens, both positive and negative, are lost at the end of combat.</p>\n<p><em>Example: a unit has two <strong>Focus 1</strong> tokens and a single <strong>Weak 2</strong> token. At the end of their turn, they remove a token of each type. They are left with only a single <strong>Focus 1</strong> token. During their next turn, they gain two more <strong>Focus 1</strong> tokens, they now have three. Despite having three tokens, the bonus they receive remains a +1, they will simply benefit from it for longer.</em></p>\n<h2>Conflicting tokens</h2>\n<p>Whenever two tokens of the same level but of opposite types are present on the same unit, remove them both.</p>\n<p><em>Example: a unit with both a <strong>Wrath 1</strong> and a <strong>Weak 1</strong> token will remove both tokens.</em></p>\n<h2>Permanent tokens</h2>\n<p>These types of token are not removed at the end of a turn and, unlike normal tokens, their effects stack.</p>\n<p>They may not be removed by effects that don't specifically remove permanent tokens, but are lost at the end of combat unless specified.</p>\n<h2>Common tokens</h2>\n<table>\n<thead>\n<tr><th>Positive</th><th>Effect</th><th>Negative</th></tr>\n</thead>\n<tbody>\n<tr><td>Wrath</td><td>+/- level to Melee</td><td>Weak</td></tr>\n<tr><td>Focus</td><td>+/- level to Aim</td><td>Dazzled</td></tr>\n<tr><td>Vim</td><td>+/- level to Power</td><td>Dull</td></tr>\n<tr><td>Haste</td><td>+/- level to Speed</td><td>Slow</td></tr>\n<tr><td>Bolster</td><td>+/- level to Melee, Aim</td><td>Suppress</td></tr>\n<tr><td>Impervious</td><td>+/- level to all saves</td><td>Vulnerable</td></tr>\n<tr><td>Active</td><td>+/- level action per turn</td><td>Dazed</td></tr>\n<tr><td>Reinforced</td><td>+level Armor All</td><td>&mdash;</td></tr>\n<tr><td>Evasive</td><td>+level to Profile</td><td>&mdash;</td></tr>\n<tr><td>Guarded</td><td>+level to Defense</td><td>&mdash;</td></tr>\n<tr><td>&mdash;</td><td>Speed set to 0</td><td>Pinned</td></tr>\n<tr><td>&mdash;</td><td>Cover grants no bonuses</td><td>Exposed</td></tr>\n<tr><td>&mdash;</td><td>Unable to take any actions (including minor actions)</td><td>Stunned</td></tr>\n<tr><td>&mdash;</td><td>Marks a comatose unit; it dies when its last token is removed</td><td>Coma</td></tr>\n</tbody>\n</table>\n<p>Coma tokens are covered in full by @UUID[Compendium.escalation.cheat-sheets.JournalEntry.ESCSheetWoundsDe].</p>\n<h2>Damage over time tokens</h2>\n<p>Tokens are also used to handle damage over time (DoT) effects. They work the same way as other tokens but their effects (generally taking damage) trigger upon the token being removed rather than constantly.</p>\n<p>If these tokens are permanent, they inflict on turn end instead.</p>\n<h3>Common DoT tokens</h3>\n<table>\n<thead>\n<tr><th>Token</th><th>Effect</th></tr>\n</thead>\n<tbody>\n<tr><td>Bleed, Burn, Toxic, Rads</td><td>Deals level damage.</td></tr>\n<tr><td>Regen</td><td>Heals level damage.</td></tr>\n<tr><td>Tranq</td><td>Deals level damage. If this damage would kill the unit, it goes unconscious instead.</td></tr>\n</tbody>\n</table>",
+                "format": 1
+            },
+            "video": {
+                "controls": true,
+                "volume": 0.5
+            },
+            "src": null,
+            "sort": 100000,
+            "ownership": {
+                "default": -1
+            },
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": null,
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "categories": [],
+    "folder": null,
+    "sort": 300000,
+    "ownership": {
+        "default": 2
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

@@ -1,0 +1,44 @@
+<div class="escalation chat-card defense-stats">
+    <header class="card-header">
+        <div class="card-titles">
+            <h3 class="item-name">{{name}}</h3>
+            <span class="card-subtitle">{{localize "ESC.Defenses"}}</span>
+        </div>
+    </header>
+
+    <div class="stat-grid">
+        <div class="stat-chip">
+            <span class="chip-label">{{localize "ESC.DefenseTypes.Profile"}}</span>
+            <span class="chip-value">{{profile.total}}</span>
+        </div>
+        <div class="stat-chip">
+            <span class="chip-label">{{localize "ESC.DefenseTypes.Defense"}}</span>
+            <span class="chip-value">{{defense.total}}</span>
+        </div>
+        {{#if armor}}
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.Armor"}}</span>
+                <span class="chip-value">{{armor}}</span>
+            </div>
+        {{/if}}
+    </div>
+
+    <div class="card-panel saves">
+        <h4 class="panel-title">{{localize "ESC.Saves.Label"}}</h4>
+        <div class="stat-grid">
+            {{#each saveList as |save|}}
+                <div class="stat-chip">
+                    <span class="chip-label" data-tooltip="{{localize save.label}}">{{localize save.abbr}}</span>
+                    {{! A save that cannot be failed shows the marker in place of its target number.}}
+                    {{#if save.invulnerable}}
+                        <span class="chip-value invulnerable">
+                            <i class="fas fa-shield-halved"></i>{{localize "ESC.Saves.Invulnerable"}}
+                        </span>
+                    {{else}}
+                        <span class="chip-value">{{save.value}}</span>
+                    {{/if}}
+                </div>
+            {{/each}}
+        </div>
+    </div>
+</div>

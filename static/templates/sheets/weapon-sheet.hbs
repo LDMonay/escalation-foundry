@@ -1,0 +1,59 @@
+<div class="{{cssClass}}">
+    <header class="sheet-header">
+        <img src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" height="64" width="64"/>
+        <h1><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
+        {{! Melee/Ranged sits with the identity row rather than floating above the details tab. The radios
+            carry the field name, so switching type submits through the sheet's normal change handling.}}
+        <div class="weapon-type-toggle" role="radiogroup" aria-label="{{localize "ESC.WeaponType"}}">
+            {{#each config.weaponTypes as |label key|}}
+                <label class="type-option{{#if (eq key ../system.weaponType)}} active{{/if}}">
+                    <input type="radio" name="system.weaponType" value="{{key}}" {{checked (eq key ../system.weaponType)}}/>
+                    <span>{{label}}</span>
+                </label>
+            {{/each}}
+        </div>
+    </header>
+
+    {{! Navigation }}
+    <nav class="sheet-tabs tabs" data-group="main" aria-role="Form Tab Navigation">
+        <a class="item" data-tab="details">{{localize "ESC.Details"}}</a>
+        <a class="item" data-tab="effects">{{localize "ESC.Effects"}}</a>
+        <a class="item" data-tab="applied">{{localize "ESC.AppliedEffects"}}</a>
+        <a class="item" data-tab="barks">{{localize "ESC.Barks.Label"}}</a>
+    </nav>
+
+    <section class="content">
+        <div class="tab" data-tab="details">
+            <div class="itemSection">
+                {{#if (eq system.weaponType "ranged")}}
+                {{> "esc.ranged-block"}}
+                {{/if}}
+                {{#if (eq system.weaponType "melee")}}
+                {{> "esc.melee-block"}}
+                {{/if}}
+            </div>
+            <div class="itemSection">
+                <div class="editor-wrapper">
+                    <prose-mirror name="system.description" value="{{system.description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
+                </div>
+            </div>
+            {{! The weapon's power cost lives in the footer bar rather than in a details table.}}
+            {{> "esc.item-footer" powerCost=true}}
+        </div>
+
+        {{! Effects tab }}
+        <div class="tab" data-group="main" data-tab="effects">
+            {{> "esc.item-effects" effects=ownEffects transfer=true}}
+        </div>
+
+        {{! Applied effects tab }}
+        <div class="tab" data-group="main" data-tab="applied">
+            {{> "esc.item-effects" effects=appliedEffects transfer=false}}
+        </div>
+
+        {{! Barks tab }}
+        <div class="tab" data-group="main" data-tab="barks">
+            {{> "esc.item-bark-slot"}}
+        </div>
+    </section>
+</div>

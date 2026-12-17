@@ -1,0 +1,69 @@
+name: Release Creation
+
+on:
+    release:
+        types: [published]
+
+env:
+    node_version: 22
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.node_version }}
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Lint
+              run: npm run lint
+
+            - name: Format
+              run: npm run format:check
+
+    build:
+        needs: lint
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.node_version }}
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            # Builds the code and compiles the compendium packs into dist/. The local deploy step skips itself on CI.
+            - name: Build
+              run: npm run build
+
+            # Point the manifest at this release: version from the tag, download link to this release's zip.
+            - name: Set version and links in system.json
+              run: node ./tools/release-manifest.mjs "$TAG" "$REPOSITORY_URL"
+              env:
+                  TAG: ${{ github.event.release.tag_name }}
+                  REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+
+            # Zip the contents of dist/ so system.json sits at the root of the archive.
+            - name: Create system.zip
+              run: cd dist && zip -qr ../system.zip .
+
+            - name: Attach files to the release
+              run: gh release upload "$TAG" dist/system.json system.zip --clobber
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  TAG: ${{ github.event.release.tag_name }}

@@ -1,0 +1,125 @@
+{
+    "_id": "ESCSkillLeaderL2",
+    "name": "Leadership Lv.2",
+    "type": "skill",
+    "img": "icons/svg/tower-flag.svg",
+    "system": {
+        "description": "<p>You speak up and are assertive, marking you as a leader. Good or bad, that will depend on your performance, but it doesn't change that people look to you for orders. This skill may be used to organize and train troops. It may also prove useful when in command of a force or to recruit soldiers from local populations.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 400,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Once per battle, as an action, grant Haste 2 to up to four allies within range 6.\nLv.2 - Once per battle, as an action, grant Active 1 to one ally within range 6."
+    },
+    "effects": [
+        {
+            "_id": "ESCLeadL2Haste02",
+            "name": "Haste 2",
+            "img": "icons/svg/wingfoot.svg",
+            "type": "token",
+            "system": {
+                "changes": [
+                    {
+                        "key": "system.speed",
+                        "type": "add",
+                        "value": "@effectiveLevel",
+                        "phase": "initial",
+                        "priority": null
+                    }
+                ],
+                "level": 2,
+                "permanent": false
+            },
+            "disabled": false,
+            "duration": {
+                "value": 1,
+                "units": "rounds",
+                "expiry": "turnStart",
+                "expired": false
+            },
+            "description": "<p>Raises Speed by this effect's level.</p>",
+            "origin": null,
+            "tint": "#4caf50",
+            "transfer": false,
+            "statuses": [],
+            "showIcon": 2,
+            "folder": null,
+            "sort": 2000000,
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": "Compendium.escalation.tokens.ActiveEffect.ESCTknHaste00002",
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        },
+        {
+            "_id": "ESCLeadL2Activ01",
+            "name": "Active 1",
+            "img": "icons/svg/clockwork.svg",
+            "type": "token",
+            "system": {
+                "changes": [
+                    {
+                        "key": "system.actions",
+                        "type": "add",
+                        "value": "@effectiveLevel",
+                        "phase": "initial",
+                        "priority": null
+                    }
+                ],
+                "level": 1,
+                "permanent": false
+            },
+            "disabled": false,
+            "duration": {
+                "value": 1,
+                "units": "rounds",
+                "expiry": "turnStart",
+                "expired": false
+            },
+            "description": "<p>Grants additional actions per turn equal to this effect's level.</p>",
+            "origin": null,
+            "tint": "#4caf50",
+            "transfer": false,
+            "statuses": [],
+            "showIcon": 2,
+            "folder": null,
+            "sort": 3700000,
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": "Compendium.escalation.tokens.ActiveEffect.ESCTknActive0001",
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "folder": null,
+    "sort": 4100000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

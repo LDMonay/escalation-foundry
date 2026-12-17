@@ -1,0 +1,125 @@
+{
+    "_id": "ESCSkillPersuaL3",
+    "name": "Persuasion Lv.3",
+    "type": "skill",
+    "img": "icons/svg/sound.svg",
+    "system": {
+        "description": "<p>You have ways to convince people to act according to your interests. Conversely, you know how to keep your cool under pressure and resist attempts at coaxing you into a course of action. In order to achieve this, you learned how to assess people's emotional state and figure out what they might be thinking or hiding. This skill may also be used to lie, or to pretend to be someone you are not.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 450,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - As an action, inflict Weak 2 to a unit within range 6. MORALE 9 Negates\nLv.2 - As an action, inflict Slow 4 to a unit within range 6. MORALE 9 Negates\nLv.3 - The previous actions now require MORALE 12 to negate."
+    },
+    "effects": [
+        {
+            "_id": "ESCPersL3Weak002",
+            "name": "Weak 2",
+            "img": "icons/svg/sword.svg",
+            "type": "token",
+            "system": {
+                "changes": [
+                    {
+                        "key": "system.melee",
+                        "type": "subtract",
+                        "value": "@effectiveLevel",
+                        "phase": "initial",
+                        "priority": null
+                    }
+                ],
+                "level": 2,
+                "permanent": false
+            },
+            "disabled": false,
+            "duration": {
+                "value": 1,
+                "units": "rounds",
+                "expiry": "turnStart",
+                "expired": false
+            },
+            "description": "<p>Lowers Melee by this effect's level, worsening melee attacks and Defense.</p>",
+            "origin": null,
+            "tint": "#e04a4a",
+            "transfer": false,
+            "statuses": [],
+            "showIcon": 2,
+            "folder": null,
+            "sort": 500000,
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": "Compendium.escalation.tokens.ActiveEffect.ESCTknWeak000002",
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        },
+        {
+            "_id": "ESCPersL3Slow004",
+            "name": "Slow 4",
+            "img": "icons/svg/wingfoot.svg",
+            "type": "token",
+            "system": {
+                "changes": [
+                    {
+                        "key": "system.speed",
+                        "type": "subtract",
+                        "value": "@effectiveLevel",
+                        "phase": "initial",
+                        "priority": null
+                    }
+                ],
+                "level": 4,
+                "permanent": false
+            },
+            "disabled": false,
+            "duration": {
+                "value": 1,
+                "units": "rounds",
+                "expiry": "turnStart",
+                "expired": false
+            },
+            "description": "<p>Lowers Speed by this effect's level.</p>",
+            "origin": null,
+            "tint": "#e04a4a",
+            "transfer": false,
+            "statuses": [],
+            "showIcon": 2,
+            "folder": null,
+            "sort": 2200000,
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": null,
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "folder": null,
+    "sort": 4500000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

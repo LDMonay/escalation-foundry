@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillSpycrfL3",
+    "name": "Spycraft Lv.3",
+    "type": "skill",
+    "img": "icons/svg/padlock.svg",
+    "system": {
+        "description": "<p>Closed doors might as well be open to you. You know how to lockpick, hack or circumvent security systems. You have been taught how to properly disguise yourself and can quickly pick up on mannerisms and habits to better sell your new identity. You learned how to encode and decode secret messages. You are likewise able to recognize people cut from the same cloth as you are, making you an asset when rooting out spies.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 450,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - As an action, discover an unrevealed improvement on a unit within range 6.\nLv.2 - When an enemy issues an order affecting all of their units, this unit may also benefit from it.\nLv.3 - When an enemy issues an order affecting any unit within range 6, this unit may benefit from it instead of the intended unit."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 3600000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

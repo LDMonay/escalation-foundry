@@ -1,0 +1,864 @@
+.item-sheet {
+    .vCenter {
+        vertical-align: middle;
+    }
+    .center {
+        text-align: center;
+    }
+    .right {
+        text-align: right;
+    }
+    .left {
+        text-align: left;
+    }
+    .floatRight {
+        float: right;
+    }
+    .floatLeft {
+        float: left;
+    }
+    .fitToContent {
+        display: inline-block;
+    }
+    .flexCenter {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .smallInput {
+        display: inline-block;
+        width: 50px;
+    }
+    .mediumInput {
+        display: inline-block;
+        width: 100px;
+    }
+    .itemSection {
+        padding-top: 0.5em;
+    }
+    .editor {
+        min-height: 250px;
+    }
+    textarea {
+        min-height: 80px;
+    }
+}
+
+.escalation.item-sheet {
+    // Gear opening the key properties popup, sitting inline with the Properties label it belongs to.
+    .key-properties-config {
+        margin-left: 0.25em;
+        opacity: 0.6;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 1;
+            text-shadow: 0 0 6px var(--color-shadow-primary);
+        }
+    }
+
+    // Foundry inserts the part template inside `.window-content`, so the scroll
+    // chain must be established there rather than on the application root.
+    .window-content {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    // The form part wrapper is the direct child of `.window-content`; make it a
+    // full-height flex column so the header/tabs stay pinned and the body scrolls.
+    .window-content > * {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    // Keep the header/tabs pinned while the body scrolls when content overflows.
+    .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .section-label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+    }
+
+    .details-split {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+
+    .benefits {
+        flex: 1 1 16rem;
+        min-width: 0;
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 7rem;
+            height: 100%;
+            resize: none;
+        }
+    }
+
+    .armor-bonuses {
+        flex: 1 1 16rem;
+        min-width: 14rem;
+
+        .item-list {
+            margin: 0.25rem 0 0;
+            padding: 0;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: minmax(4.5rem, 7rem) minmax(9rem, 1fr) auto;
+            gap: 0.35rem;
+            align-items: center;
+            text-align: left;
+
+            input,
+            select {
+                width: 100%;
+            }
+
+            .item-controls {
+                margin-left: 0;
+                justify-self: end;
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+
+    // Ability extras: one row per add-on — a single-line benefit in the same chip language as the Tags
+    // field, its cost, and an enable pill that dims while the extra is not bought. Adding and deleting
+    // belong to edit mode (the pencil), so those controls only exist while `.editing` is set.
+    .extras {
+        .extras-header {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+
+            .section-label {
+                margin-bottom: 0;
+            }
+
+            .extras-edit:not(.active) {
+                opacity: 0.6;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+
+        .extra-create {
+            font-size: var(--font-size-12, 0.75rem);
+        }
+
+        .item-list {
+            margin: 0.35rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .extra-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto auto;
+            gap: 0.35rem;
+            align-items: stretch;
+            margin-bottom: 0.35rem;
+            text-align: left;
+        }
+
+        // Chip fields matching the footer's tags/cost bar: an accent caption glued to a borderless input.
+        .extra-field {
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+            margin: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+
+            .field-label {
+                display: flex;
+                align-items: center;
+                padding: 0.2rem 0.5rem;
+                background: rgba(124, 112, 158, 0.28);
+                color: rgba(255, 255, 255, 0.88);
+                font-size: var(--font-size-11, 0.7rem);
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                white-space: nowrap;
+            }
+
+            input {
+                height: auto;
+                padding: 0.2rem 0.45rem;
+                border: none;
+                background: transparent;
+            }
+
+            &.field-grow {
+                min-width: 0;
+
+                input {
+                    width: 100%;
+                    min-width: 0;
+                }
+            }
+
+            &.field-cost input {
+                width: 3.2rem;
+                text-align: center;
+            }
+        }
+
+        // Same segmented-pill treatment as the footer toggles.
+        .extra-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            padding: 0.2rem 0.55rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+            font-size: var(--font-size-11, 0.7rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+
+            input {
+                position: absolute;
+                width: 0;
+                height: 0;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            &:not(.active) {
+                opacity: 0.6;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+            }
+
+            &.active {
+                background: rgba(124, 112, 158, 0.85);
+                color: rgba(255, 255, 255, 0.95);
+            }
+        }
+
+        .item-controls {
+            margin-left: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        // Play mode: the roster is read-only apart from the enable switches.
+        &:not(.editing) {
+            .extra-create,
+            .item-controls {
+                display: none;
+            }
+        }
+    }
+
+    @media (max-width: 720px) {
+        .armor-bonuses {
+            min-width: 0;
+
+            .item {
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "value controls"
+                    "type controls";
+
+                input {
+                    grid-area: value;
+                }
+
+                select {
+                    grid-area: type;
+                }
+
+                .item-controls {
+                    grid-area: controls;
+                }
+            }
+        }
+
+        // Too narrow for benefit + cost + toggle side by side: drop the benefit onto its own line and let
+        // the cost, toggle and delete share the one below.
+        .extras .extra-row {
+            grid-template-columns: 1fr auto auto;
+            grid-template-areas:
+                "benefit benefit benefit"
+                "cost toggle controls";
+
+            .extra-field.field-grow {
+                grid-area: benefit;
+            }
+
+            .extra-field.field-cost {
+                grid-area: cost;
+            }
+
+            .extra-toggle {
+                grid-area: toggle;
+            }
+
+            .item-controls {
+                grid-area: controls;
+                justify-self: end;
+            }
+        }
+    }
+
+    // Inline portrait + name, mirroring the actor sheet identity row.
+    .sheet-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+
+        img {
+            flex: 0 0 64px;
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        h1 {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin: 0;
+            border: none;
+
+            input {
+                box-sizing: border-box;
+                width: 100%;
+                height: 2.2em;
+                padding: 0.1em 0.4em;
+                font-size: 1.6rem;
+            }
+        }
+
+        // Two-option segmented control for the weapon type, sitting to the right of the name. The radios
+        // themselves are hidden — the labels are the control — so the browser still handles selection and
+        // the sheet's submit-on-change picks the value up like any other field.
+        .weapon-type-toggle {
+            flex: 0 0 auto;
+            display: flex;
+            // Stacked rather than side by side: the name input needs the horizontal room, and the header's
+            // 64px portrait already sets a height the two segments fit inside.
+            flex-direction: column;
+            gap: 2px;
+            padding: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+
+            .type-option {
+                position: relative;
+                margin: 0;
+                padding: 0.2rem 0.55rem;
+                border-radius: 4px;
+                font-size: var(--font-size-12, 0.75rem);
+                font-weight: 600;
+                text-align: center;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                line-height: 1.35;
+                white-space: nowrap;
+                cursor: pointer;
+                user-select: none;
+
+                input {
+                    position: absolute;
+                    width: 0;
+                    height: 0;
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                // Non-editable sheets disable the inputs; drop the interactive affordance to match.
+                &:has(input:disabled) {
+                    cursor: default;
+                }
+            }
+
+            .type-option:not(.active) {
+                opacity: 0.6;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+            }
+
+            .type-option.active {
+                background: rgba(124, 112, 158, 0.85);
+                color: rgba(255, 255, 255, 0.95);
+            }
+        }
+    }
+
+    // Costs + tags bar closing the details tab. Labelled chips in the same language as the header toggle:
+    // an accent caption glued to a borderless input, so the row reads as a strip of fields rather than
+    // free-floating text inputs.
+    .item-footer {
+        display: flex;
+        align-items: stretch;
+        gap: 0.4rem;
+        margin-top: 0.6rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        .footer-field {
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+            margin: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+
+            .field-label {
+                display: flex;
+                align-items: center;
+                padding: 0.2rem 0.5rem;
+                background: rgba(124, 112, 158, 0.28);
+                color: rgba(255, 255, 255, 0.88);
+                font-size: var(--font-size-11, 0.7rem);
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                white-space: nowrap;
+            }
+
+            input {
+                height: auto;
+                padding: 0.2rem 0.45rem;
+                border: none;
+                background: transparent;
+            }
+        }
+
+        // Tags absorb the space the fixed-width cost fields leave.
+        .footer-field.field-grow {
+            flex: 1 1 auto;
+            min-width: 0;
+
+            input {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        .footer-field.field-cost {
+            flex: 0 0 auto;
+
+            input {
+                width: 3.2rem;
+                text-align: center;
+            }
+        }
+
+        // Ignore Cost is a state, not a value: same segmented-pill treatment as the weapon type.
+        .footer-toggle {
+            position: relative;
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 0.35rem;
+            margin: 0;
+            padding: 0.2rem 0.55rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+            font-size: var(--font-size-11, 0.7rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+
+            input {
+                position: absolute;
+                width: 0;
+                height: 0;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            &:has(input:disabled) {
+                cursor: default;
+            }
+        }
+
+        .footer-toggle:not(.active) {
+            opacity: 0.6;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        .footer-toggle.active {
+            background: rgba(124, 112, 158, 0.85);
+            color: rgba(255, 255, 255, 0.95);
+        }
+    }
+
+    // Higher-contrast detail tables reusing the actor sheet palette.
+    table {
+        width: 100%;
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0 1px;
+
+        th {
+            background: #34303d;
+            padding: 0.2rem 0.3rem;
+        }
+
+        td {
+            background: #2b2733;
+            padding: 0.2rem 0.3rem;
+        }
+
+        input,
+        select {
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            text-align: center;
+        }
+    }
+
+    // Header cell that doubles as the Max/Initial switch for an item's capacity. Which one it is is a
+    // state, not a value, so the header text is the control and the checkbox is hidden — the same pill
+    // treatment as Ignore Cost and the weapon type toggle.
+    .capacity-mode {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        margin: 0;
+        padding: 0.05rem 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.42);
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+
+        input {
+            position: absolute;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        > i {
+            font-size: 0.8em;
+            opacity: 0.75;
+        }
+
+        &:has(input:disabled) {
+            cursor: default;
+        }
+    }
+
+    .capacity-mode:not(.active) {
+        opacity: 0.75;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    .capacity-mode.active {
+        background: rgba(124, 112, 158, 0.85);
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    // Frames the rich text editor: distinct background, fits its content but
+    // keeps a minimum size. The editor element itself is left unstyled; the
+    // wrapper governs sizing so the editor can grow with its content.
+    .editor-wrapper {
+        background: #211e29;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        padding: 0.35rem 0.5rem;
+        min-height: 150px;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+
+        > .editor {
+            min-height: unset;
+            flex: 1 1 auto;
+        }
+    }
+
+    // Active Effects lists (shared by the "Effects" and "Applied Effects" tabs).
+    .effects {
+        .effect-list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        // The three per-type create buttons sit in the header, one list below.
+        .effect-create-controls {
+            display: flex;
+            flex: 0 0 auto;
+            gap: 0.35rem;
+
+            .item-create {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.2rem;
+                padding: 0.1rem 0.4rem;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 4px;
+                white-space: nowrap;
+                font-size: var(--font-size-12, 0.75rem);
+            }
+        }
+
+        .effect {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 0.4rem;
+
+            .name {
+                flex: 1 1 auto;
+                min-width: 0;
+                text-align: left;
+            }
+
+            // Small pill showing the effect's subtype (Standard / Token / Stance).
+            .effect-type-badge {
+                flex: 0 0 auto;
+                padding: 0 0.4rem;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                border-radius: 3px;
+                font-size: var(--font-size-11, 0.7rem);
+                opacity: 0.85;
+                white-space: nowrap;
+            }
+
+            .effect-level {
+                flex: 0 0 auto;
+                padding: 0 0.4rem;
+                font-size: var(--font-size-12, 0.75rem);
+                opacity: 0.85;
+                white-space: nowrap;
+            }
+
+            // Override the shared 3em control column so the three icons sit in a row, not wrapped.
+            .item-controls {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                margin-left: 0.25rem;
+            }
+        }
+
+        // Note: intentionally not named "disabled" — core CSS has a global
+        // `.disabled { pointer-events: none }` rule that would make the whole row
+        // (including its control buttons) unclickable.
+        .effect.effect-disabled {
+            .name,
+            .effect-type-badge,
+            .effect-level {
+                opacity: 0.5;
+            }
+        }
+    }
+}
+
+// Unit template sheet: base stat grid + stored base-items list.
+.escalation.item-sheet.unit-template-sheet {
+    .hint {
+        margin: 0 0 0.5rem;
+        font-size: var(--font-size-12, 0.75rem);
+        opacity: 0.75;
+    }
+
+    // Fields tab toolbar: hint on the left, "Apply to Actor" button on the right.
+    .fields-toolbar {
+        align-items: flex-start;
+        gap: 0.5rem;
+
+        .hint {
+            flex: 1 1 auto;
+        }
+
+        .reapply-template {
+            flex: 0 0 auto;
+            width: auto;
+            white-space: nowrap;
+        }
+    }
+
+    // Responsive grid of labelled stat inputs.
+    .template-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 0.4rem 0.6rem;
+        margin-bottom: 0.75rem;
+
+        .field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            background: #2b2733;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            padding: 0.2rem 0.4rem;
+
+            span {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            input {
+                flex: 0 0 4.5rem;
+                width: 4.5rem;
+                background: rgba(0, 0, 0, 0.42);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 4px;
+                text-align: center;
+            }
+        }
+
+        // Saves fit their shield toggle alongside the (narrowed) number, which greys out while the save
+        // is marked invulnerable — the template then seeds the marker rather than a target number.
+        .save-field input[type="number"] {
+            flex: 0 0 3rem;
+            width: 3rem;
+        }
+
+        .save-field input:disabled {
+            opacity: 0.4;
+        }
+
+        .save-field .save-invulnerable-toggle input {
+            flex: none;
+            width: 0;
+            border: none;
+            background: none;
+        }
+    }
+
+    // Stored base items list (drag items onto the tab to add them).
+    .template-items {
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+
+            .name {
+                flex: 1 1 auto;
+                min-width: 0;
+                align-items: center;
+                gap: 0.4rem;
+
+                .icon {
+                    width: 24px;
+                    height: 24px;
+                    flex: 0 0 24px;
+                }
+            }
+
+            .item-type-badge {
+                flex: 0 0 auto;
+                padding: 0 0.4rem;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                border-radius: 3px;
+                font-size: var(--font-size-11, 0.7rem);
+                opacity: 0.85;
+                white-space: nowrap;
+            }
+
+            .item-controls {
+                flex: 0 0 auto;
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+// Light application theme: swap the dark panel/input surfaces for light ones so
+// the sheet stays legible when Foundry recolours text to dark.
+.escalation.item-sheet.theme-light,
+.theme-light .escalation.item-sheet {
+    table {
+        th {
+            background: @esc-light-surface-3;
+        }
+
+        td {
+            background: @esc-light-surface-2;
+        }
+
+        input,
+        select {
+            background: @esc-light-input-bg;
+            border-color: @esc-light-border;
+        }
+    }
+
+    .editor-wrapper {
+        background: @esc-light-surface-1;
+        border-color: @esc-light-border;
+    }
+
+    // The active segment keeps the purple fill; only its track needs relighting.
+    .sheet-header .weapon-type-toggle,
+    .capacity-mode:not(.active) {
+        background: @esc-light-input-bg;
+        border-color: @esc-light-border;
+    }
+
+    .item-footer {
+        border-top-color: @esc-light-border;
+
+        .footer-field,
+        .footer-toggle:not(.active) {
+            background: @esc-light-input-bg;
+            border-color: @esc-light-border;
+        }
+
+        .footer-field .field-label {
+            background: @esc-light-label-bg;
+            color: @esc-light-label-text;
+        }
+    }
+}

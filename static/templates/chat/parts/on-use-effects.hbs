@@ -1,0 +1,14 @@
+<div class="card-panel effects">
+    <h4 class="panel-title">{{localize "ESC.Effects"}}</h4>
+    <ul class="effect-list">
+        {{#each effects as |effect| }}
+            <li class="effect" data-effect-id="{{effect.id}}">
+                <img src="{{effect.img}}" class="icon" alt="{{effect.name}}">
+                <span class="name">{{effect.name}}</span>
+                <button class="apply apply-effect" data-tooltip="{{localize "ESC.ApplyEffect"}}" data-action="effect" data-effect-id="{{effect.id}}">
+                    <i class="fas fa-check"></i>
+                </button>
+            </li>
+        {{/each}}
+    </ul>
+</div>

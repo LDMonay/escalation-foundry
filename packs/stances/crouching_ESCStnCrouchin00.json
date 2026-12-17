@@ -1,0 +1,58 @@
+{
+    "_id": "ESCStnCrouchin00",
+    "name": "Crouching",
+    "img": "systems/escalation/icons/Crouching.webp",
+    "type": "stance",
+    "system": {
+        "changes": [
+            {
+                "key": "system.profile.stanceBonus",
+                "type": "add",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.melee",
+                "type": "subtract",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.speed",
+                "type": "subtract",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            }
+        ]
+    },
+    "disabled": false,
+    "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+    },
+    "description": "<p>Raises Profile by 2. Lowers Melee and Speed by 2.</p>",
+    "origin": null,
+    "tint": "#ffffff",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 1,
+    "folder": null,
+    "sort": 100000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

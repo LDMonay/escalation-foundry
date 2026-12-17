@@ -1,0 +1,124 @@
+<div class="actor-sheet {{cssClass}}">
+{{#if isLimited}}
+    <header class="sheet-header unit-header">
+        <div class="identity-row">
+            <img class="portrait" src="{{actor.img}}" title="{{actor.name}}" />
+            <h1 class="charname limited-name">{{actor.name}}</h1>
+        </div>
+    </header>
+
+    {{#if canViewNotes}}
+        <div class="sheet-content">
+            <section class="tab-panel active" data-tab="notes">
+                {{> "esc.unit-notes"}}
+            </section>
+        </div>
+    {{/if}}
+{{else}}
+    <header class="sheet-header unit-header">
+        <div class="identity-row">
+            <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}" />
+            <h1 class="charname"><input name="name" type="text" value="{{actor.name}}" placeholder="{{ localize 'Name' }}"/></h1>
+
+            <div class="identity-points">
+                <div class="resource-item stat-box">
+                    <i class="fas fa-coins" title="Points"></i>
+                    <span class="box-label">PTS</span>
+                    <input class="smallInput" type="text" name="system.totalPoints" value="{{system.totalPoints}}" data-dtype="Number" disabled />
+                    <span>/</span>
+                    <input class="smallInput" type="text" name="system.maxPoints" value="{{system.maxPoints}}" data-dtype="Number" />
+                </div>
+
+                <div class="resource-item stat-box stance-box">
+                    <span class="box-label">Stance</span>
+                    <select name="system.stance">
+                        {{selectOptions stances selected=stance blank=""}}
+                    </select>
+                </div>
+            </div>
+
+            {{! Post-combat restore, sitting above the Stats/Notes toggle at the end of the identity row.
+                Owners only: it writes to the actor, its items and its effects.}}
+            <div class="identity-actions">
+                {{#if editable}}
+                    <button type="button" class="unit-restore" data-tooltip="{{localize "ESC.Restore.Hint"}}">
+                        <i class="fas fa-rotate-left"></i> {{localize "ESC.Restore.Label"}}
+                    </button>
+                {{/if}}
+
+                {{! Stacked segmented control switching the body between the Stats and Notes panels. Plain buttons
+                    rather than form fields: the active tab is view state, never submitted or stored. The Notes
+                    segment is dropped entirely when the tab is hidden, leaving Stats as the only choice.}}
+                <div class="sheet-tab-toggle" role="tablist" aria-label="{{localize "ESC.Tabs.Label"}}">
+                    <button type="button" class="tab-option{{#if (eq activeTab "stats")}} active{{/if}}" data-tab="stats" role="tab">
+                        {{localize "ESC.Tabs.Stats"}}
+                    </button>
+                    {{#if canViewNotes}}
+                        <button type="button" class="tab-option{{#if (eq activeTab "notes")}} active{{/if}}" data-tab="notes" role="tab">
+                            {{localize "ESC.Tabs.Notes"}}
+                        </button>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+
+        {{> "esc.unit-header-stats"}}
+    </header>
+
+    <div class="sheet-content">
+        <section class="tab-panel{{#if (eq activeTab "stats")}} active{{/if}}" data-tab="stats">
+            {{> "esc.unit-stats-defense"}}
+
+            {{> "esc.unit-token-effects"}}
+
+            {{> "esc.unit-weapons" items.weapons}}
+
+            {{> "esc.unit-defenses" items.defenses}}
+
+            {{> "esc.unit-items" items.equipment}}
+
+            {{> "esc.unit-abilities" items.abilities}}
+
+            {{> "esc.unit-skills" items.skills}}
+
+            <div class="base-cost-row">
+                <div class="form-item form-group compact-form-item bottom-form">
+                    <label>{{localize "TYPES.Item.unitTemplate"}}</label>
+                    <div class="item-list">
+                        <div class="item flexrow" data-item-id="{{ifThen template template.id ''}}">
+                            <div class="name flexrow">
+                                {{#if template}}
+                                    <img class="icon" src="{{template.img}}" title="{{template.name}}" />
+                                    <span>{{template.name}}</span>
+                                {{/if}}
+                            </div>
+                            <div class="item-controls">
+                                {{#if template}}
+                                    <a class="item-edit" data-tooltip="ESC.Edit"><i class="fas fa-edit"></i></a>
+                                    <a class="item-delete" data-tooltip="ESC.Delete"><i class="fas fa-trash"></i></a>
+                                {{else}}
+                                    <a class="item-create" data-type="unitTemplate" data-tooltip="ESC.Create"><i class="fas fa-plus"></i></a>
+                                    <a class="item-import" data-tooltip="ESC.OpenCompendium"><i class="fas fa-folder-plus"></i></a>
+                                {{/if}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="toggle-row">
+                    <label>Use vigor : <input class="vCenter" type="checkbox" name="system.vigor.isUsed" {{checked system.vigor.isUsed}} /></label>
+                    <label>Use power : <input class="vCenter" type="checkbox" name="system.power.isUsed" {{checked system.power.isUsed}} /></label>
+                    <label>Use heat : <input class="vCenter" type="checkbox" name="system.heat.isUsed" {{checked system.heat.isUsed}} /></label>
+                </div>
+            </div>
+        </section>
+
+        {{! Notes panel. Rendered only for viewers allowed to see it, so a secret tab is absent from the
+            page rather than merely hidden by CSS.}}
+        {{#if canViewNotes}}
+            <section class="tab-panel{{#if (eq activeTab "notes")}} active{{/if}}" data-tab="notes">
+                {{> "esc.unit-notes"}}
+            </section>
+        {{/if}}
+    </div>
+{{/if}}
+</div>

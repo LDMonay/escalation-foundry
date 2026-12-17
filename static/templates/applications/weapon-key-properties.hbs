@@ -1,0 +1,14 @@
+{{! Content of the weapon's key properties popup, opened from the gear beside the Properties label. Each
+    row edits one machine-readable property; every input is named for the item path it writes to, so the
+    dialog's form data can be handed to `Item#update` as-is. }}
+<div class="escalation key-properties-dialog">
+    <p class="hint">{{localize "ESC.KeyProperties.Hint"}}</p>
+
+    <div class="key-properties">
+        <label class="key-property">
+            <span class="key-property-name">{{localize "ESC.KeyProperties.Recoil"}}</span>
+            <input type="number" step="1" min="0" name="system.keyProperties.recoil" value="{{system.keyProperties.recoil}}" />
+            <span class="hint">{{localize "ESC.KeyProperties.RecoilHint"}}</span>
+        </label>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+{
+    "_id": "ESCSkillPsiThyL3",
+    "name": "Psi Theory Lv.3",
+    "type": "skill",
+    "img": "icons/svg/daze.svg",
+    "system": {
+        "description": "<p>The great field of psionics is still eagerly explored by scientists and madmen alike. While most of the field remains cloaked in uncertainty, a few principles have emerged that rule most of today's psionics. This skill is most useful for non-psions, as it allows them to understand and identify psi phenomena. A psi theorist is able to detect psi influence on people and objects. Furthermore, they are able to help unstable psions avoid triggers that could overwhelm them.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 450,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Gains +2 to all saves against Psi powers. Able to recognize powers as they are cast.\nLv.2 - Gains an additional +2 to MORALE against Psi powers. Able to recognize Psions even before they use their powers.\nLv.3 - Become able to use Psionic implants. When a Psion uses a power, this unit is able to recognize all psionic powers they are able to use."
+    },
+    "effects": [],
+    "folder": null,
+    "sort": 1200000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

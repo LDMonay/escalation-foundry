@@ -1,0 +1,51 @@
+{
+    "_id": "ESCEnvUnstable00",
+    "name": "Unstable",
+    "img": "icons/svg/falling.svg",
+    "type": "standard",
+    "system": {
+        "changes": [
+            {
+                "key": "system.speed",
+                "type": "subtract",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            },
+            {
+                "key": "system.melee",
+                "type": "subtract",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
+            }
+        ]
+    },
+    "disabled": false,
+    "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+    },
+    "description": "<p>Loose gravel, mud, sharp inclines or ice. Lowers Speed and Melee by 2.</p>",
+    "origin": null,
+    "tint": "#e04a4a",
+    "transfer": true,
+    "statuses": [],
+    "showIcon": 2,
+    "folder": null,
+    "sort": 100000,
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}

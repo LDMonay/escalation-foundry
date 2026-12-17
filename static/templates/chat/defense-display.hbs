@@ -1,0 +1,30 @@
+<div class="escalation chat-card defense-display">
+    <header class="card-header">
+        <img class="card-icon" src="{{item.img}}" alt="{{item.name}}"/>
+        <div class="card-titles">
+            <h3 class="item-name">{{item.name}}</h3>
+        </div>
+    </header>
+
+    {{#if description}}
+        <div class="description">
+            <div class="description-content">{{{description}}}</div>
+        </div>
+    {{/if}}
+
+    {{#if armorString}}
+        <div class="stat-grid">
+            <div class="stat-chip">
+                <span class="chip-label">{{localize "ESC.Armor"}}</span>
+                <span class="chip-value">{{armorString}}</span>
+            </div>
+        </div>
+    {{/if}}
+
+    {{#if item.system.benefitsDescription}}
+        <div class="card-panel benefits">
+            <h4 class="panel-title">{{localize "ESC.Benefits"}}</h4>
+            <div class="benefits-list">{{item.system.benefitsDescription}}</div>
+        </div>
+    {{/if}}
+</div>

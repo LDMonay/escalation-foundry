@@ -1,0 +1,292 @@
+// Shared light-theme palette. Dark values remain inline in each sheet as the
+// default; these variables are only consumed by the `.theme-light` override
+// blocks so the sheets stay legible under Foundry's Light application theme.
+@esc-light-surface-1: #efefef;
+@esc-light-surface-2: #e3e3e3;
+@esc-light-surface-3: #d5d5d5;
+@esc-light-input-bg: rgba(255, 255, 255, 0.92);
+@esc-light-border: rgba(40, 40, 40, 0.18);
+@esc-light-border-strong: rgba(40, 40, 40, 0.28);
+@esc-light-inset: rgba(40, 40, 40, 0.08);
+@esc-light-label-bg: rgba(120, 120, 120, 0.22);
+@esc-light-label-text: rgba(28, 28, 28, 0.92);
+
+// Accent used for the Jammed marker; legible against both the dark and light sheet surfaces.
+@esc-jammed: #e5533d;
+
+// Outline of a Stance effect's tile, shared by the sheet's effect bar and the canvas Ctrl-hover panel so
+// the two surfaces draw the same pentagon.
+@esc-effect-pentagon: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+
+.escalation {
+    .item-list,
+    .effect-list {
+        padding: 0;
+        margin: 0.2em 0;
+    }
+
+    // Invulnerable marker for a save — a state, not a value, so the checkbox is hidden and the shield is
+    // the control. Shared by the unit sheet's save boxes and the unit template's save fields.
+    .save-invulnerable-toggle {
+        position: relative;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0.1rem 0.3rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.42);
+        opacity: 0.45;
+        cursor: pointer;
+        user-select: none;
+
+        input {
+            position: absolute;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        &.active {
+            background: rgba(124, 112, 158, 0.85);
+            color: rgba(255, 255, 255, 0.95);
+            opacity: 1;
+        }
+
+        &:has(input:disabled) {
+            cursor: default;
+        }
+    }
+
+    // Specific styling for the header row
+    .item-list-header,
+    .effect-list-header {
+        font-weight: bold;
+        padding: 0.25em;
+        background: rgba(0, 0, 0, 0.1);
+        border: 1px groove rgba(0, 0, 0, 0.1);
+
+        .name {
+            padding-left: 5px;
+        }
+    }
+
+    // Common styling for the header and item rows
+    .item-list .item,
+    .item-list-header,
+    .effect,
+    .effect-list-header {
+        text-align: center;
+        padding: 0.2em 0;
+
+        &:nth-child(even) {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        // Vertically center contained elements/text
+        > * {
+            align-self: center;
+        }
+
+        .name {
+            text-align: left;
+            flex: 1.1 0 4em;
+            > span {
+                align-self: center;
+            }
+        }
+
+        // Clicking a name toggles the item's Handling state, so hint it as interactive. The Jammed state is
+        // toggled from the row's context menu (right-click).
+        .name.item-handling-toggle {
+            cursor: pointer;
+        }
+
+        // The hand marker shown inline before a handled item's name (icon, one space, text).
+        .handling-icon {
+            align-self: center;
+        }
+
+        // A Require Handling item that is not being handled still lists its bonuses, but they are not counted — strike
+        // them out so the row cannot be misread as contributing to the unit's totals.
+        .benefits-inactive {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        // The jam marker, shown the same way before a jammed item's name.
+        .jammed-icon {
+            align-self: center;
+            color: @esc-jammed;
+        }
+
+        .icon {
+            max-width: 24px;
+            max-height: 24px;
+            margin-right: 5px;
+        }
+
+        .item-controls {
+            flex: 0 0 3em;
+            margin-left: 5px;
+            > a {
+                margin-left: 5px;
+            }
+        }
+    }
+
+    // Bark slot header on bark-bearing items (label + create/import/delete controls).
+    .item-bark-slot .bark-slot-header {
+        align-items: center;
+        gap: 0.5em;
+
+        .section-label {
+            font-weight: bold;
+        }
+
+        .item-controls {
+            margin-left: auto;
+
+            > a {
+                margin-left: 5px;
+                cursor: pointer;
+            }
+        }
+    }
+
+    // Barks editor: a labelled list of trigger-bound sound effects with add / remove / preview controls.
+    .barks-editor {
+        .barks-header {
+            align-items: center;
+            gap: 0.5em;
+
+            .section-label {
+                font-weight: bold;
+            }
+
+            .bark-create {
+                cursor: pointer;
+            }
+        }
+
+        .barks-list {
+            list-style: none;
+        }
+
+        .bark-row {
+            align-items: center;
+            gap: 0.4em;
+            padding: 0.2em 0;
+
+            .bark-trigger {
+                flex: 0 0 10em;
+            }
+
+            .bark-path {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .bark-volume {
+                flex: 0 0 6em;
+            }
+
+            .item-controls {
+                flex: 0 0 auto;
+                margin-left: auto;
+
+                > a {
+                    margin-left: 5px;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+// Point cost appended to an Item compendium's rows (see `onRenderCompendium`). The row is a flex line whose
+// name grows, so `margin-left: auto` only matters for short names — it keeps the cost on the right edge
+// instead of trailing the text.
+.compendium-directory .directory-item .esc-point-cost {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-inline: 0.4rem;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.18);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--font-size-12);
+    line-height: 1.5;
+    opacity: 0.85;
+    text-align: right;
+}
+
+// The cost-sorting toggle in an Item compendium's search bar. Its icon already says which way the rows are
+// sorted; this only marks the button as doing something, since core styles no active state for inline
+// controls outside the combat tracker.
+.compendium-directory search .esc-sort-cost.active {
+    --button-text-color: var(--color-warm-1);
+    --button-hover-text-color: var(--color-warm-2);
+}
+
+// Post-combat restore prompt (a DialogV2, so it sits outside the sheet's own tree).
+.escalation.unit-restore-dialog {
+    .hint {
+        margin: 0 0 0.5rem;
+    }
+
+    .restore-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+    }
+}
+
+// Weapon key properties popup, opened from the gear beside the Properties label on a weapon sheet.
+.escalation.key-properties-dialog {
+    > .hint {
+        margin: 0 0 0.5rem;
+    }
+
+    .key-properties {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .key-property {
+        display: grid;
+        grid-template-columns: 1fr 5rem;
+        align-items: center;
+        gap: 0.2rem 0.5rem;
+
+        .key-property-name {
+            font-weight: bold;
+        }
+
+        // The per-property hint spans both columns rather than squeezing the input, and drops the margin
+        // core hands every hint inside a form, leaving the grid's own gap to space it.
+        .hint {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+    }
+}

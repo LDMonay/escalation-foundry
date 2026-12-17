@@ -1,0 +1,64 @@
+.combat-sidebar {
+    .folder-header h3 {
+        text-shadow: 1px 1px 1px var(--color-shadow-dark);
+    }
+}
+
+.combat-tracker {
+    .combatant-team {
+        list-style: none;
+        margin-bottom: 4px;
+
+        > .team-header {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: grab;
+            background: var(--team-color, var(--color-cool-4, #444));
+
+            .team-select {
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 0;
+                width: unset;
+                color: var(--color-text-light-highlight, #fff);
+                opacity: 0.65;
+                cursor: pointer;
+
+                &:hover,
+                &.active {
+                    opacity: 1;
+                }
+            }
+
+            .team-name {
+                flex: 1;
+                color: var(--color-text-light-highlight, #fff);
+                text-shadow: 1px 1px 1px var(--color-shadow-dark);
+            }
+        }
+
+        > .team-combatants {
+            list-style: none;
+            margin: 0;
+            padding-left: 4px;
+            border-left: 3px solid var(--team-color, transparent);
+        }
+    }
+
+    li.combatant {
+        &.active {
+            border-color: transparent;
+
+            &.owner {
+                border-color: var(--color-border-highlight);
+            }
+        }
+
+        .token-initiative .combatant-control.done.active {
+            color: var(--color-level-success, #4b8a3f);
+        }
+    }
+}

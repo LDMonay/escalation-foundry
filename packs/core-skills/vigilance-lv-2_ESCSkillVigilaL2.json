@@ -1,0 +1,71 @@
+{
+    "_id": "ESCSkillVigilaL2",
+    "name": "Vigilance Lv.2",
+    "type": "skill",
+    "img": "icons/svg/eye.svg",
+    "system": {
+        "description": "<p>You are able to quickly identify threats at a range. Your instinct for danger is sharp and is always looking. You have a keen eye for body language and can quickly react if a person reaches for a weapon. This makes you a competent bodyguard, able to keep track of your allies positions while observing your surroundings. While your hearing is sharp, which helps you detect people sneaking around, your instinct does nothing against traps. Vigilance also helps with performing body searches.</p>",
+        "tags": "",
+        "ignoreCost": false,
+        "pointCost": 350,
+        "bark": null,
+        "benefitsDescription": "Lv.1 - Increases the range at which units with the Stealth status are spotted. Increasing it by 2 squares. Mark this with a permanent vigilance token while in combat.\nLv.2 - Half Cover no longer blocks vision for the purpose of spotting Stealth units. Increases the range further to 4 squares. Add a permanent vigilance token to the unit."
+    },
+    "effects": [
+        {
+            "_id": "ESCVigiL2Vigil02",
+            "name": "Vigilance",
+            "img": "icons/svg/eye.svg",
+            "type": "token",
+            "system": {
+                "changes": [],
+                "level": 1,
+                "permanent": true
+            },
+            "disabled": false,
+            "duration": {
+                "value": 2,
+                "units": "rounds",
+                "expiry": "turnStart",
+                "expired": false
+            },
+            "description": "<p>Increases the range at which Stealthed units are spotted by 2 squares for each level of this effect.</p>",
+            "origin": null,
+            "tint": "#4caf50",
+            "transfer": false,
+            "statuses": [],
+            "showIcon": 2,
+            "folder": null,
+            "sort": 5500000,
+            "flags": {},
+            "_stats": {
+                "systemId": "escalation",
+                "systemVersion": "0.89",
+                "coreVersion": "14",
+                "createdTime": null,
+                "modifiedTime": null,
+                "lastModifiedBy": null,
+                "compendiumSource": "Compendium.escalation.tokens-permanent.ActiveEffect.ESCPrmVigilanc00",
+                "duplicateSource": null,
+                "exportSource": null
+            }
+        }
+    ],
+    "folder": null,
+    "sort": 2000000,
+    "ownership": {
+        "default": 0
+    },
+    "flags": {},
+    "_stats": {
+        "systemId": "escalation",
+        "systemVersion": "0.89",
+        "coreVersion": "14",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+    }
+}
